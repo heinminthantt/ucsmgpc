@@ -4,7 +4,6 @@ namespace App\Http\Controllers;
 
 use App\Models\AcademicCycle;
 use App\Models\Project;
-use App\Models\RubricTemplate;
 use App\Services\AuditLogger;
 use App\Services\ProjectLifecycle;
 use Illuminate\Http\JsonResponse;
@@ -49,13 +48,6 @@ class AcademicCycleController extends Controller
     public function store(Request $request): JsonResponse
     {
         $validated = $this->validateCycle($request);
-
-        // Phase 2: a cycle created without an explicit rubric template
-        // gets the spec default attached (controller approach: no observer,
-        // the choice is visible right here).
-        if (empty($validated['rubric_template_id'])) {
-            $validated['rubric_template_id'] = RubricTemplate::defaultTemplate()->id;
-        }
 
         $cycle = AcademicCycle::create([
             ...$validated,
@@ -151,7 +143,7 @@ class AcademicCycleController extends Controller
         }
 
         $projects = $listQuery
-            ->with(['team.leader:id,name', 'supervisor:id,name', 'examiner:id,name'])
+            ->with(['team.leader:id,name', 'supervisor:id,name'])
             ->latest()
             ->get()
             ->map(function (Project $p) {
@@ -165,8 +157,6 @@ class AcademicCycleController extends Controller
                     'stage' => $this->stageForStatus($p->status),
                     'teamLeaderName' => $p->team?->leader?->name,
                     'supervisorName' => $p->supervisor?->name,
-                    'examinerName' => $p->examiner?->name,
-                    'evaluationConflict' => (bool) $p->evaluation_conflict,
                     'waitingDays' => $waitingDays,
                     'waitingOver7Days' => $waitingDays !== null && $waitingDays > 7,
                     'updatedAt' => $p->updated_at?->toISOString(),
@@ -216,8 +206,7 @@ class AcademicCycleController extends Controller
             $query->where('department_id', $departmentId);
         }
 
-        $projects = $query->with(['supervisor:id,name', 'tags:id,name', 'submissions.reviews.scores'])->get();
-        $template = $cycle?->rubricTemplate ?? RubricTemplate::defaultTemplate();
+        $projects = $query->with(['supervisor:id,name', 'tags:id,name', 'submissions'])->get();
 
         $byStatus = [];
         foreach ($projects->countBy('status') as $status => $n) {
@@ -225,18 +214,11 @@ class AcademicCycleController extends Controller
         }
 
         $published = $projects->where('status', 'approved_published')->count();
-        $evaluated = $projects->whereIn('status', ['approved_published', 'not_passed', 'revision_required'])->count();
-        $passRate = $evaluated > 0 ? round($published / $evaluated * 100, 1) : null;
+        $decided = $projects->whereIn('status', ['approved_published', 'revision_required'])->count();
+        $approvalRate = $decided > 0 ? round($published / $decided * 100, 1) : null;
 
-        $totals = [];
         $durations = [];
         foreach ($projects as $project) {
-            if ($project->resultIsConfirmed()) {
-                $total = $this->confirmedTotal($project, $template);
-                if ($total !== null) {
-                    $totals[] = $total;
-                }
-            }
             if ($project->status === 'approved_published' && $project->published_at) {
                 $firstProposal = $project->submissions->where('stage', 'proposal')->sortBy('id')->first();
                 if ($firstProposal) {
@@ -268,34 +250,17 @@ class AcademicCycleController extends Controller
             'cycleLabel' => $cycle ? "{$cycle->academic_year} · {$cycle->semester}" : null,
             'totalProjects' => $projects->count(),
             'byStatus' => $byStatus,
-            'passRate' => $passRate,
-            'evaluatedProjects' => $evaluated,
-            'averageRubricTotal' => $totals ? round(array_sum($totals) / count($totals), 2) : null,
+            'approvalRate' => $approvalRate,
+            'decidedProjects' => $decided,
             'averageDaysProposalToPublished' => $durations ? round(array_sum($durations) / count($durations), 1) : null,
             'supervisorLoad' => $supervisorLoad,
             'topTags' => $topTags,
         ]);
     }
 
-    /** Weighted total of the confirming review for a project, or null. */
-    private function confirmedTotal(Project $project, RubricTemplate $template): ?float
-    {
-        $latestFinal = $project->submissions->where('stage', 'final')->sortByDesc('id')->first();
-        if (! $latestFinal) {
-            return null;
-        }
-        $reviews = $latestFinal->reviews;
-        $confirming = $reviews->first(fn ($r) => in_array($r->reviewer_role, ['dept_admin', 'admin'], true))
-            ?? $reviews->firstWhere('reviewer_id', (int) $project->examiner_id)
-            ?? $reviews->firstWhere('reviewer_id', (int) $project->supervisor_id)
-            ?? $reviews->first();
-
-        return $confirming ? $template->weightedTotal($confirming->scoresByKey()) : null;
-    }
-
     /**
      * Cycle export (spec 6.9 / WF8): one row per project with team,
-     * staff, version counts and the confirmed rubric outcome.
+     * staff, version counts and the approval outcome.
      * GET /api/cycles/{cycle}/export?format=csv|json
      */
     public function export(Request $request, AcademicCycle $cycle): JsonResponse|StreamedResponse
@@ -328,24 +293,17 @@ class AcademicCycleController extends Controller
     /** @return array{0: string[], 1: array<int, array<int, mixed>>} [headers, rows] */
     private function exportTable(AcademicCycle $cycle): array
     {
-        $template = $cycle->rubricTemplate ?? RubricTemplate::defaultTemplate();
-        $criteria = $template->criteriaByKey();
-
         $headers = [
-            'Project title', 'Status', 'Team leader', 'Members', 'Supervisor', 'Examiner',
-            'Proposal versions', 'Final versions', 'Weighted rubric total', 'Result', 'Published at',
+            'Project title', 'Status', 'Team leader', 'Members', 'Supervisor',
+            'Proposal versions', 'Final versions', 'Result', 'Published at',
         ];
-        foreach ($criteria as $criterion) {
-            $headers[] = 'Mark: '.$criterion['label'];
-        }
 
         $projects = $cycle->projects()
             ->with([
                 'team.leader:id,name',
                 'team.memberships.user:id,name,roll_number',
                 'supervisor:id,name',
-                'examiner:id,name',
-                'submissions.reviews.scores',
+                'submissions',
             ])
             ->orderBy('title')
             ->get();
@@ -360,39 +318,18 @@ class AcademicCycleController extends Controller
                 : '';
 
             $submissions = $project->submissions;
-            $latestFinal = $submissions->where('stage', 'final')->sortByDesc('id')->first();
 
-            // The confirming review: authority review first, then the
-            // examiner's, then the supervisor's (spec 6.7).
-            $confirming = null;
-            if ($latestFinal && $project->resultIsConfirmed()) {
-                $reviews = $latestFinal->reviews;
-                $confirming = $reviews->first(fn ($r) => in_array($r->reviewer_role, ['dept_admin', 'admin'], true))
-                    ?? $reviews->firstWhere('reviewer_id', (int) $project->examiner_id)
-                    ?? $reviews->firstWhere('reviewer_id', (int) $project->supervisor_id)
-                    ?? $reviews->first();
-            }
-
-            $total = $confirming ? $template->weightedTotal($confirming->scoresByKey()) : null;
-            $scoresByKey = $confirming ? $confirming->scoresByKey() : [];
-
-            $row = [
+            $rows[] = [
                 $project->title,
                 $project->status,
                 $project->team?->leader?->name ?? '',
                 $members,
                 $project->supervisor?->name ?? '',
-                $project->examiner?->name ?? '',
                 $submissions->where('stage', 'proposal')->count(),
                 $submissions->where('stage', 'final')->count(),
-                $total !== null ? number_format($total, 2) : '',
                 $this->resultLabel($project),
                 $project->published_at?->toISOString() ?? '',
             ];
-            foreach ($criteria as $key => $criterion) {
-                $row[] = isset($scoresByKey[$key]) ? number_format($scoresByKey[$key], 2) : '';
-            }
-            $rows[] = $row;
         }
 
         return [$headers, $rows];
@@ -401,9 +338,8 @@ class AcademicCycleController extends Controller
     private function resultLabel(Project $project): string
     {
         return match ($project->status) {
-            'approved_published' => 'Pass (published)',
+            'approved_published' => 'Approved (published)',
             'revision_required' => 'Revision required',
-            'not_passed' => 'Not passed',
             'archived' => 'Archived',
             default => 'In progress',
         };
@@ -414,7 +350,7 @@ class AcademicCycleController extends Controller
         return match ($status) {
             'draft', 'proposal_submitted', 'proposal_changes_requested', 'proposal_declined' => 'proposal',
             'mid_review_submitted' => 'mid_review',
-            'final_submitted', 'under_evaluation', 'revision_required', 'approved_published', 'not_passed' => 'final',
+            'final_submitted', 'revision_required', 'approved_published' => 'final',
             default => 'in_progress',
         };
     }
@@ -436,7 +372,6 @@ class AcademicCycleController extends Controller
             'mid_deadline' => 'nullable|date',
             'final_deadline' => "$required|date",
             'report_pdf_visibility' => 'sometimes|in:public,university',
-            'rubric_template_id' => 'nullable|exists:rubric_templates,id',
             'status' => 'sometimes|in:'.implode(',', AcademicCycle::STATUSES),
         ]);
     }
@@ -458,7 +393,6 @@ class AcademicCycleController extends Controller
             'mid_deadline' => $cycle->mid_deadline?->toISOString(),
             'final_deadline' => $cycle->final_deadline->toISOString(),
             'report_pdf_visibility' => $cycle->report_pdf_visibility,
-            'rubric_template_id' => $cycle->rubric_template_id,
             'status' => $cycle->status,
             'createdAt' => $cycle->created_at?->toISOString(),
         ];

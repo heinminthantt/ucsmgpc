@@ -36,10 +36,8 @@ class Project extends Model
         'approved_by',
         'cycle_id',
         'team_id',
-        'examiner_id',
         'status',
         'published_at',
-        'evaluation_conflict',
         'is_featured',
     ];
 
@@ -47,7 +45,6 @@ class Project extends Model
         'approved_at' => 'datetime',
         'published_at' => 'datetime',
         'github_verified_at' => 'datetime',
-        'evaluation_conflict' => 'boolean',
         'is_featured' => 'boolean',
     ];
 
@@ -100,12 +97,6 @@ class Project extends Model
         return $this->belongsTo(Team::class);
     }
 
-    /** @return BelongsTo<User, $this> */
-    public function examiner(): BelongsTo
-    {
-        return $this->belongsTo(User::class, 'examiner_id');
-    }
-
     /** @return HasMany<Submission, $this> */
     public function submissions(): HasMany
     {
@@ -118,25 +109,7 @@ class Project extends Model
         return $this->hasMany(LogbookEntry::class)->latest();
     }
 
-    /** @return HasMany<DefenseRecord, $this> */
-    public function defenseRecords(): HasMany
-    {
-        return $this->hasMany(DefenseRecord::class)->latest();
-    }
-
-    /** The rubric template that applies to this project (via its cycle). */
-    public function rubricTemplate(): ?RubricTemplate
-    {
-        return $this->cycle?->rubricTemplate ?? RubricTemplate::defaultTemplate();
-    }
-
-    /** True once a final result exists (students may then see their scores, spec D9). */
-    public function resultIsConfirmed(): bool
-    {
-        return in_array($this->status, ['approved_published', 'revision_required', 'not_passed'], true);
-    }
-
-    /** True once the project has passed and is in the public catalog. */
+    /** True once the project has been approved and is in the public catalog. */
     public function isPublished(): bool
     {
         return $this->status === 'approved_published'
@@ -149,11 +122,24 @@ class Project extends Model
         if ($this->isPublished()) {
             return true;
         }
+
+        return $this->canAccessWorkspace($user);
+    }
+
+    /**
+     * Users allowed inside the Project Space itself (team, supervisor,
+     * department staff, admins). Unlike canBeViewedBy this NEVER opens up
+     * just because the project is published: the space holds the private
+     * working material (logbook, discussion, activity) even after the
+     * public catalog view goes live.
+     */
+    public function canAccessWorkspace(?User $user): bool
+    {
         if (! $user) {
             return false;
         }
         if ($user->isAdmin() || $this->user_id === $user->id
-            || $this->supervisor_id === $user->id || $this->examiner_id === $user->id) {
+            || $this->supervisor_id === $user->id) {
             return true;
         }
         if ($user->isDepartmentAdmin() && $user->department_id

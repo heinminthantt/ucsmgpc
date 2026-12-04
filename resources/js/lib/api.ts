@@ -1,7 +1,7 @@
 import axios from 'axios';
 
 const api = axios.create({
-    baseURL: '/data',
+    baseURL: '/api',
     headers: {
         'X-Requested-With': 'XMLHttpRequest',
         Accept: 'application/json',

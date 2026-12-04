@@ -322,86 +322,6 @@ Controller0c1c2e7e08c65cf2ccd4beae1f50d4c5.form = Controller0c1c2e7e08c65cf2ccd4
 /**
 * @see \Inertia\Controller::__invoke
 * @see vendor/inertiajs/inertia-laravel/src/Controller.php:13
-* @route '/examiner'
-*/
-const Controller3af707eaba4d5790cccc8b172c3f8f02 = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
-    url: Controller3af707eaba4d5790cccc8b172c3f8f02.url(options),
-    method: 'get',
-})
-
-Controller3af707eaba4d5790cccc8b172c3f8f02.definition = {
-    methods: ["get","head"],
-    url: '/examiner',
-} satisfies RouteDefinition<["get","head"]>
-
-/**
-* @see \Inertia\Controller::__invoke
-* @see vendor/inertiajs/inertia-laravel/src/Controller.php:13
-* @route '/examiner'
-*/
-Controller3af707eaba4d5790cccc8b172c3f8f02.url = (options?: RouteQueryOptions) => {
-    return Controller3af707eaba4d5790cccc8b172c3f8f02.definition.url + queryParams(options)
-}
-
-/**
-* @see \Inertia\Controller::__invoke
-* @see vendor/inertiajs/inertia-laravel/src/Controller.php:13
-* @route '/examiner'
-*/
-Controller3af707eaba4d5790cccc8b172c3f8f02.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
-    url: Controller3af707eaba4d5790cccc8b172c3f8f02.url(options),
-    method: 'get',
-})
-
-/**
-* @see \Inertia\Controller::__invoke
-* @see vendor/inertiajs/inertia-laravel/src/Controller.php:13
-* @route '/examiner'
-*/
-Controller3af707eaba4d5790cccc8b172c3f8f02.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
-    url: Controller3af707eaba4d5790cccc8b172c3f8f02.url(options),
-    method: 'head',
-})
-
-/**
-* @see \Inertia\Controller::__invoke
-* @see vendor/inertiajs/inertia-laravel/src/Controller.php:13
-* @route '/examiner'
-*/
-const Controller3af707eaba4d5790cccc8b172c3f8f02Form = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
-    action: Controller3af707eaba4d5790cccc8b172c3f8f02.url(options),
-    method: 'get',
-})
-
-/**
-* @see \Inertia\Controller::__invoke
-* @see vendor/inertiajs/inertia-laravel/src/Controller.php:13
-* @route '/examiner'
-*/
-Controller3af707eaba4d5790cccc8b172c3f8f02Form.get = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
-    action: Controller3af707eaba4d5790cccc8b172c3f8f02.url(options),
-    method: 'get',
-})
-
-/**
-* @see \Inertia\Controller::__invoke
-* @see vendor/inertiajs/inertia-laravel/src/Controller.php:13
-* @route '/examiner'
-*/
-Controller3af707eaba4d5790cccc8b172c3f8f02Form.head = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
-    action: Controller3af707eaba4d5790cccc8b172c3f8f02.url({
-        [options?.mergeQuery ? 'mergeQuery' : 'query']: {
-            _method: 'HEAD',
-            ...(options?.query ?? options?.mergeQuery ?? {}),
-        }
-    }),
-    method: 'get',
-})
-
-Controller3af707eaba4d5790cccc8b172c3f8f02.form = Controller3af707eaba4d5790cccc8b172c3f8f02Form
-/**
-* @see \Inertia\Controller::__invoke
-* @see vendor/inertiajs/inertia-laravel/src/Controller.php:13
 * @route '/audit-log'
 */
 const Controller31daec6a6a5c1c1728a97ffa59b08398 = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -570,7 +490,6 @@ const Controller = {
     '/dashboard': Controller42a740574ecbfbac32f8cc353fc32db9,
     '/projects/my': Controlleraca33ce5ffd95ffe89298a487ac9c3ae,
     '/department': Controller0c1c2e7e08c65cf2ccd4beae1f50d4c5,
-    '/examiner': Controller3af707eaba4d5790cccc8b172c3f8f02,
     '/audit-log': Controller31daec6a6a5c1c1728a97ffa59b08398,
     '/settings/appearance': Controllere19ee86e9cf603ce1a59a1ec5d21dec5,
 }

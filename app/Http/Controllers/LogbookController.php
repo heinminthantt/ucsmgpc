@@ -11,13 +11,15 @@ use Illuminate\Support\Facades\Auth;
 /**
  * Project logbook (spec 6.5 / WF5). Append-only by design: there are
  * deliberately no update or delete endpoints. Team members write; the
- * team, assigned supervisor/examiner, dept admin and admin can read.
+ * team, assigned supervisor, dept admin and admin can read.
  */
 class LogbookController extends Controller
 {
     public function index(Project $project): JsonResponse
     {
-        if (! $project->canBeViewedBy(Auth::user())) {
+        // The logbook is private working material: workspace members only,
+        // even after the project is published.
+        if (! $project->canAccessWorkspace(Auth::user())) {
             abort(404);
         }
 

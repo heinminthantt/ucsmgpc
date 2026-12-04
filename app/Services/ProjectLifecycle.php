@@ -22,7 +22,13 @@ use InvalidArgumentException;
  */
 class ProjectLifecycle
 {
-    /** @var array<string, string[]> from-status => allowed to-statuses */
+    /**
+     * Approval-only transitions (self-hosted branch: grading is removed, so
+     * there is no under_evaluation / not_passed state — the supervisor's
+     * final review decides directly between publish and revision).
+     *
+     * @var array<string, string[]> from-status => allowed to-statuses
+     */
     public const TRANSITIONS = [
         'draft' => ['proposal_submitted'],
         'proposal_submitted' => ['proposal_changes_requested', 'in_progress', 'proposal_declined'],
@@ -30,15 +36,12 @@ class ProjectLifecycle
         'proposal_declined' => ['draft'],
         'in_progress' => ['mid_review_submitted', 'final_submitted'],
         'mid_review_submitted' => ['in_progress'],
-        'final_submitted' => ['under_evaluation'],
-        'under_evaluation' => ['revision_required', 'approved_published', 'not_passed'],
+        'final_submitted' => ['revision_required', 'approved_published'],
         'revision_required' => ['final_submitted'],
-        // Phase 2 manual override (spec 6.9): a dept admin/admin may
-        // unpublish, which returns the project to under_evaluation (result
-        // no longer confirmed, hidden from the catalog) until it is
-        // re-published through the publish endpoint. Always audit logged.
-        'approved_published' => ['archived', 'under_evaluation'],
-        'not_passed' => [],
+        // A dept admin/admin may unpublish, which returns the project to
+        // final_submitted (hidden from the catalog) until the final review
+        // accepts it again. Always audit logged.
+        'approved_published' => ['archived', 'final_submitted'],
         'archived' => [],
     ];
 
@@ -46,7 +49,6 @@ class ProjectLifecycle
     private const APPROVAL_SYNC = [
         'approved_published' => 'approved',
         'proposal_declined' => 'rejected',
-        'not_passed' => 'rejected',
         // 'archived' deliberately absent: archiving keeps whatever
         // approval_status the project had (published stays approved).
     ];
@@ -153,23 +155,12 @@ class ProjectLifecycle
                 }
                 break;
 
-            case 'under_evaluation':
-                if ($project->examiner_id) {
-                    $this->notifyUser($project, $project->examiner_id,
-                        'A project is ready for your evaluation: "'.$title.'".', 'evaluation', $actorName);
-                }
-                break;
-
             case 'revision_required':
-                $toTeam('Revision was required after evaluation of "'.$title.'". You can fix it and resubmit the final package.', 'review', $comment);
+                $toTeam('Revision was requested on the final submission for "'.$title.'". You can fix it and resubmit the final package.', 'review', $comment);
                 break;
 
             case 'approved_published':
-                $toTeam('Your project "'.$title.'" passed and is now published in the catalog.', 'approval');
-                break;
-
-            case 'not_passed':
-                $toTeam('The final result for "'.$title.'" was recorded as not passed.', 'rejection', $comment);
+                $toTeam('Your project "'.$title.'" was approved and is now published in the catalog.', 'approval');
                 break;
 
             default:
@@ -234,7 +225,7 @@ class ProjectLifecycle
         }
 
         // Projects this supervisor already carries past proposal acceptance.
-        $active = ['in_progress', 'mid_review_submitted', 'final_submitted', 'under_evaluation', 'revision_required', 'approved_published'];
+        $active = ['in_progress', 'mid_review_submitted', 'final_submitted', 'revision_required', 'approved_published'];
 
         $count = Project::query()
             ->where('supervisor_id', $project->supervisor_id)

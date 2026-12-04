@@ -26,7 +26,7 @@ class SupervisorController extends Controller
                 // Legacy pending flag OR any lifecycle state waiting on a
                 // supervisor, so resubmitted projects reappear here (FX1).
                 $q->where('approval_status', 'pending')
-                    ->orWhereIn('status', ['proposal_submitted', 'mid_review_submitted', 'final_submitted', 'under_evaluation']);
+                    ->orWhereIn('status', ['proposal_submitted', 'mid_review_submitted', 'final_submitted']);
             })
             ->latest()
             ->get()
@@ -55,17 +55,6 @@ class SupervisorController extends Controller
             abort(403);
         }
 
-        // Phase 2 guard: with an examiner assigned, a final result cannot
-        // be forced through this legacy shortcut before the examiner has
-        // reviewed (spec D2). Admins remain the override path.
-        if (! Auth::user()->isAdmin() && $project->examiner_id
-            && in_array($project->status, ['final_submitted', 'under_evaluation'], true)
-            && ! $this->examinerHasReviewed($project)) {
-            return response()->json([
-                'message' => 'The assigned examiner must review the final submission first. Use the stage review panel.',
-            ], 422);
-        }
-
         // Legacy endpoint, lifecycle-backed: "approve" advances the project
         // to its next approved state instead of writing approval_status
         // directly. The lifecycle service creates the owner notification.
@@ -78,9 +67,6 @@ class SupervisorController extends Controller
                     return response()->json(['message' => $block], 422);
                 }
                 $lifecycle->transition($project, 'in_progress', Auth::user());
-            } elseif ($project->status === 'final_submitted') {
-                $lifecycle->transition($project, 'under_evaluation', Auth::user());
-                $lifecycle->transition($project, 'approved_published', Auth::user());
             } elseif ($lifecycle->canTransition($project, 'approved_published')) {
                 $lifecycle->transition($project, 'approved_published', Auth::user());
             } else {
@@ -107,15 +93,6 @@ class SupervisorController extends Controller
 
         $validated = $request->validate(['reason' => 'required|string|max:1000']);
 
-        // Same Phase 2 examiner guard as approve().
-        if (! Auth::user()->isAdmin() && $project->examiner_id
-            && in_array($project->status, ['final_submitted', 'under_evaluation'], true)
-            && ! $this->examinerHasReviewed($project)) {
-            return response()->json([
-                'message' => 'The assigned examiner must review the final submission first. Use the stage review panel.',
-            ], 422);
-        }
-
         // Lifecycle-backed rejection: a proposal is declined (the team can
         // reopen it), a final package goes back as revision_required. The
         // lifecycle transition itself notifies the team (with the reason),
@@ -123,9 +100,6 @@ class SupervisorController extends Controller
         try {
             if ($lifecycle->canTransition($project, 'proposal_declined')) {
                 $lifecycle->transition($project, 'proposal_declined', Auth::user(), $validated['reason']);
-            } elseif ($project->status === 'final_submitted') {
-                $lifecycle->transition($project, 'under_evaluation', Auth::user());
-                $lifecycle->transition($project, 'revision_required', Auth::user(), $validated['reason']);
             } elseif ($lifecycle->canTransition($project, 'revision_required')) {
                 $lifecycle->transition($project, 'revision_required', Auth::user(), $validated['reason']);
             }
@@ -138,13 +112,5 @@ class SupervisorController extends Controller
             'approvalStatus' => strtoupper($project->refresh()->approval_status),
             'status' => $project->status,
         ]);
-    }
-
-    private function examinerHasReviewed(Project $project): bool
-    {
-        $latestFinal = $project->submissions()->where('stage', 'final')->orderByDesc('id')->first();
-
-        return $latestFinal !== null
-            && $latestFinal->reviews()->where('reviewer_id', $project->examiner_id)->exists();
     }
 }

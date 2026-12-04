@@ -3,6 +3,7 @@ import DepartmentController from './DepartmentController'
 import UserController from './UserController'
 import ProjectController from './ProjectController'
 import CourseController from './CourseController'
+import ProjectSpaceController from './ProjectSpaceController'
 import SavedProjectController from './SavedProjectController'
 import NotificationController from './NotificationController'
 import SupervisorController from './SupervisorController'
@@ -13,10 +14,8 @@ import AcademicCycleController from './AcademicCycleController'
 import CohortImportController from './CohortImportController'
 import TeamController from './TeamController'
 import SubmissionController from './SubmissionController'
-import EvaluationController from './EvaluationController'
 import LogbookController from './LogbookController'
 import AuditLogController from './AuditLogController'
-import RubricTemplateController from './RubricTemplateController'
 import Settings from './Settings'
 
 const Controllers = {
@@ -25,6 +24,7 @@ const Controllers = {
     UserController: Object.assign(UserController, UserController),
     ProjectController: Object.assign(ProjectController, ProjectController),
     CourseController: Object.assign(CourseController, CourseController),
+    ProjectSpaceController: Object.assign(ProjectSpaceController, ProjectSpaceController),
     SavedProjectController: Object.assign(SavedProjectController, SavedProjectController),
     NotificationController: Object.assign(NotificationController, NotificationController),
     SupervisorController: Object.assign(SupervisorController, SupervisorController),
@@ -35,10 +35,8 @@ const Controllers = {
     CohortImportController: Object.assign(CohortImportController, CohortImportController),
     TeamController: Object.assign(TeamController, TeamController),
     SubmissionController: Object.assign(SubmissionController, SubmissionController),
-    EvaluationController: Object.assign(EvaluationController, EvaluationController),
     LogbookController: Object.assign(LogbookController, LogbookController),
     AuditLogController: Object.assign(AuditLogController, AuditLogController),
-    RubricTemplateController: Object.assign(RubricTemplateController, RubricTemplateController),
     Settings: Object.assign(Settings, Settings),
 }
 

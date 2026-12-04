@@ -1,7 +1,7 @@
 import { queryParams, type RouteQueryOptions, type RouteDefinition, type RouteFormDefinition, applyUrlDefaults } from './../../../../wayfinder'
 /**
 * @see \App\Http\Controllers\SubmissionController::saveDraft
-* @see app/Http/Controllers/SubmissionController.php:35
+* @see app/Http/Controllers/SubmissionController.php:34
 * @route '/api/projects/{project}/draft'
 */
 export const saveDraft = (args: { project: string | number | { id: string | number } } | [project: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteDefinition<'put'> => ({
@@ -16,7 +16,7 @@ saveDraft.definition = {
 
 /**
 * @see \App\Http\Controllers\SubmissionController::saveDraft
-* @see app/Http/Controllers/SubmissionController.php:35
+* @see app/Http/Controllers/SubmissionController.php:34
 * @route '/api/projects/{project}/draft'
 */
 saveDraft.url = (args: { project: string | number | { id: string | number } } | [project: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions) => {
@@ -49,7 +49,7 @@ saveDraft.url = (args: { project: string | number | { id: string | number } } | 
 
 /**
 * @see \App\Http\Controllers\SubmissionController::saveDraft
-* @see app/Http/Controllers/SubmissionController.php:35
+* @see app/Http/Controllers/SubmissionController.php:34
 * @route '/api/projects/{project}/draft'
 */
 saveDraft.put = (args: { project: string | number | { id: string | number } } | [project: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteDefinition<'put'> => ({
@@ -59,7 +59,7 @@ saveDraft.put = (args: { project: string | number | { id: string | number } } | 
 
 /**
 * @see \App\Http\Controllers\SubmissionController::saveDraft
-* @see app/Http/Controllers/SubmissionController.php:35
+* @see app/Http/Controllers/SubmissionController.php:34
 * @route '/api/projects/{project}/draft'
 */
 const saveDraftForm = (args: { project: string | number | { id: string | number } } | [project: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
@@ -74,7 +74,7 @@ const saveDraftForm = (args: { project: string | number | { id: string | number 
 
 /**
 * @see \App\Http\Controllers\SubmissionController::saveDraft
-* @see app/Http/Controllers/SubmissionController.php:35
+* @see app/Http/Controllers/SubmissionController.php:34
 * @route '/api/projects/{project}/draft'
 */
 saveDraftForm.put = (args: { project: string | number | { id: string | number } } | [project: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
@@ -91,7 +91,7 @@ saveDraft.form = saveDraftForm
 
 /**
 * @see \App\Http\Controllers\SubmissionController::submit
-* @see app/Http/Controllers/SubmissionController.php:77
+* @see app/Http/Controllers/SubmissionController.php:76
 * @route '/api/projects/{project}/submit'
 */
 export const submit = (args: { project: string | number | { id: string | number } } | [project: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteDefinition<'post'> => ({
@@ -106,7 +106,7 @@ submit.definition = {
 
 /**
 * @see \App\Http\Controllers\SubmissionController::submit
-* @see app/Http/Controllers/SubmissionController.php:77
+* @see app/Http/Controllers/SubmissionController.php:76
 * @route '/api/projects/{project}/submit'
 */
 submit.url = (args: { project: string | number | { id: string | number } } | [project: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions) => {
@@ -139,7 +139,7 @@ submit.url = (args: { project: string | number | { id: string | number } } | [pr
 
 /**
 * @see \App\Http\Controllers\SubmissionController::submit
-* @see app/Http/Controllers/SubmissionController.php:77
+* @see app/Http/Controllers/SubmissionController.php:76
 * @route '/api/projects/{project}/submit'
 */
 submit.post = (args: { project: string | number | { id: string | number } } | [project: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteDefinition<'post'> => ({
@@ -149,7 +149,7 @@ submit.post = (args: { project: string | number | { id: string | number } } | [p
 
 /**
 * @see \App\Http\Controllers\SubmissionController::submit
-* @see app/Http/Controllers/SubmissionController.php:77
+* @see app/Http/Controllers/SubmissionController.php:76
 * @route '/api/projects/{project}/submit'
 */
 const submitForm = (args: { project: string | number | { id: string | number } } | [project: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
@@ -159,7 +159,7 @@ const submitForm = (args: { project: string | number | { id: string | number } }
 
 /**
 * @see \App\Http\Controllers\SubmissionController::submit
-* @see app/Http/Controllers/SubmissionController.php:77
+* @see app/Http/Controllers/SubmissionController.php:76
 * @route '/api/projects/{project}/submit'
 */
 submitForm.post = (args: { project: string | number | { id: string | number } } | [project: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
@@ -171,7 +171,7 @@ submit.form = submitForm
 
 /**
 * @see \App\Http\Controllers\SubmissionController::reopen
-* @see app/Http/Controllers/SubmissionController.php:214
+* @see app/Http/Controllers/SubmissionController.php:213
 * @route '/api/projects/{project}/reopen'
 */
 export const reopen = (args: { project: string | number | { id: string | number } } | [project: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteDefinition<'post'> => ({
@@ -186,7 +186,7 @@ reopen.definition = {
 
 /**
 * @see \App\Http\Controllers\SubmissionController::reopen
-* @see app/Http/Controllers/SubmissionController.php:214
+* @see app/Http/Controllers/SubmissionController.php:213
 * @route '/api/projects/{project}/reopen'
 */
 reopen.url = (args: { project: string | number | { id: string | number } } | [project: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions) => {
@@ -219,7 +219,7 @@ reopen.url = (args: { project: string | number | { id: string | number } } | [pr
 
 /**
 * @see \App\Http\Controllers\SubmissionController::reopen
-* @see app/Http/Controllers/SubmissionController.php:214
+* @see app/Http/Controllers/SubmissionController.php:213
 * @route '/api/projects/{project}/reopen'
 */
 reopen.post = (args: { project: string | number | { id: string | number } } | [project: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteDefinition<'post'> => ({
@@ -229,7 +229,7 @@ reopen.post = (args: { project: string | number | { id: string | number } } | [p
 
 /**
 * @see \App\Http\Controllers\SubmissionController::reopen
-* @see app/Http/Controllers/SubmissionController.php:214
+* @see app/Http/Controllers/SubmissionController.php:213
 * @route '/api/projects/{project}/reopen'
 */
 const reopenForm = (args: { project: string | number | { id: string | number } } | [project: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
@@ -239,7 +239,7 @@ const reopenForm = (args: { project: string | number | { id: string | number } }
 
 /**
 * @see \App\Http\Controllers\SubmissionController::reopen
-* @see app/Http/Controllers/SubmissionController.php:214
+* @see app/Http/Controllers/SubmissionController.php:213
 * @route '/api/projects/{project}/reopen'
 */
 reopenForm.post = (args: { project: string | number | { id: string | number } } | [project: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
@@ -251,7 +251,7 @@ reopen.form = reopenForm
 
 /**
 * @see \App\Http\Controllers\SubmissionController::index
-* @see app/Http/Controllers/SubmissionController.php:230
+* @see app/Http/Controllers/SubmissionController.php:229
 * @route '/api/projects/{project}/submissions'
 */
 export const index = (args: { project: string | number | { id: string | number } } | [project: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -266,7 +266,7 @@ index.definition = {
 
 /**
 * @see \App\Http\Controllers\SubmissionController::index
-* @see app/Http/Controllers/SubmissionController.php:230
+* @see app/Http/Controllers/SubmissionController.php:229
 * @route '/api/projects/{project}/submissions'
 */
 index.url = (args: { project: string | number | { id: string | number } } | [project: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions) => {
@@ -299,7 +299,7 @@ index.url = (args: { project: string | number | { id: string | number } } | [pro
 
 /**
 * @see \App\Http\Controllers\SubmissionController::index
-* @see app/Http/Controllers/SubmissionController.php:230
+* @see app/Http/Controllers/SubmissionController.php:229
 * @route '/api/projects/{project}/submissions'
 */
 index.get = (args: { project: string | number | { id: string | number } } | [project: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -309,7 +309,7 @@ index.get = (args: { project: string | number | { id: string | number } } | [pro
 
 /**
 * @see \App\Http\Controllers\SubmissionController::index
-* @see app/Http/Controllers/SubmissionController.php:230
+* @see app/Http/Controllers/SubmissionController.php:229
 * @route '/api/projects/{project}/submissions'
 */
 index.head = (args: { project: string | number | { id: string | number } } | [project: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteDefinition<'head'> => ({
@@ -319,7 +319,7 @@ index.head = (args: { project: string | number | { id: string | number } } | [pr
 
 /**
 * @see \App\Http\Controllers\SubmissionController::index
-* @see app/Http/Controllers/SubmissionController.php:230
+* @see app/Http/Controllers/SubmissionController.php:229
 * @route '/api/projects/{project}/submissions'
 */
 const indexForm = (args: { project: string | number | { id: string | number } } | [project: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -329,7 +329,7 @@ const indexForm = (args: { project: string | number | { id: string | number } } 
 
 /**
 * @see \App\Http\Controllers\SubmissionController::index
-* @see app/Http/Controllers/SubmissionController.php:230
+* @see app/Http/Controllers/SubmissionController.php:229
 * @route '/api/projects/{project}/submissions'
 */
 indexForm.get = (args: { project: string | number | { id: string | number } } | [project: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -339,7 +339,7 @@ indexForm.get = (args: { project: string | number | { id: string | number } } | 
 
 /**
 * @see \App\Http\Controllers\SubmissionController::index
-* @see app/Http/Controllers/SubmissionController.php:230
+* @see app/Http/Controllers/SubmissionController.php:229
 * @route '/api/projects/{project}/submissions'
 */
 indexForm.head = (args: { project: string | number | { id: string | number } } | [project: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -356,7 +356,7 @@ index.form = indexForm
 
 /**
 * @see \App\Http\Controllers\SubmissionController::review
-* @see app/Http/Controllers/SubmissionController.php:293
+* @see app/Http/Controllers/SubmissionController.php:273
 * @route '/api/submissions/{submission}/review'
 */
 export const review = (args: { submission: string | number | { id: string | number } } | [submission: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteDefinition<'post'> => ({
@@ -371,7 +371,7 @@ review.definition = {
 
 /**
 * @see \App\Http\Controllers\SubmissionController::review
-* @see app/Http/Controllers/SubmissionController.php:293
+* @see app/Http/Controllers/SubmissionController.php:273
 * @route '/api/submissions/{submission}/review'
 */
 review.url = (args: { submission: string | number | { id: string | number } } | [submission: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions) => {
@@ -404,7 +404,7 @@ review.url = (args: { submission: string | number | { id: string | number } } | 
 
 /**
 * @see \App\Http\Controllers\SubmissionController::review
-* @see app/Http/Controllers/SubmissionController.php:293
+* @see app/Http/Controllers/SubmissionController.php:273
 * @route '/api/submissions/{submission}/review'
 */
 review.post = (args: { submission: string | number | { id: string | number } } | [submission: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteDefinition<'post'> => ({
@@ -414,7 +414,7 @@ review.post = (args: { submission: string | number | { id: string | number } } |
 
 /**
 * @see \App\Http\Controllers\SubmissionController::review
-* @see app/Http/Controllers/SubmissionController.php:293
+* @see app/Http/Controllers/SubmissionController.php:273
 * @route '/api/submissions/{submission}/review'
 */
 const reviewForm = (args: { submission: string | number | { id: string | number } } | [submission: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
@@ -424,7 +424,7 @@ const reviewForm = (args: { submission: string | number | { id: string | number 
 
 /**
 * @see \App\Http\Controllers\SubmissionController::review
-* @see app/Http/Controllers/SubmissionController.php:293
+* @see app/Http/Controllers/SubmissionController.php:273
 * @route '/api/submissions/{submission}/review'
 */
 reviewForm.post = (args: { submission: string | number | { id: string | number } } | [submission: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({

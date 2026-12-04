@@ -243,7 +243,7 @@ approve.form = approveForm
 
 /**
 * @see \App\Http\Controllers\SupervisorController::reject
-* @see app/Http/Controllers/SupervisorController.php:102
+* @see app/Http/Controllers/SupervisorController.php:89
 * @route '/api/supervisor/projects/{project}/reject'
 */
 export const reject = (args: { project: string | number | { id: string | number } } | [project: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteDefinition<'post'> => ({
@@ -258,7 +258,7 @@ reject.definition = {
 
 /**
 * @see \App\Http\Controllers\SupervisorController::reject
-* @see app/Http/Controllers/SupervisorController.php:102
+* @see app/Http/Controllers/SupervisorController.php:89
 * @route '/api/supervisor/projects/{project}/reject'
 */
 reject.url = (args: { project: string | number | { id: string | number } } | [project: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions) => {
@@ -291,7 +291,7 @@ reject.url = (args: { project: string | number | { id: string | number } } | [pr
 
 /**
 * @see \App\Http\Controllers\SupervisorController::reject
-* @see app/Http/Controllers/SupervisorController.php:102
+* @see app/Http/Controllers/SupervisorController.php:89
 * @route '/api/supervisor/projects/{project}/reject'
 */
 reject.post = (args: { project: string | number | { id: string | number } } | [project: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteDefinition<'post'> => ({
@@ -301,7 +301,7 @@ reject.post = (args: { project: string | number | { id: string | number } } | [p
 
 /**
 * @see \App\Http\Controllers\SupervisorController::reject
-* @see app/Http/Controllers/SupervisorController.php:102
+* @see app/Http/Controllers/SupervisorController.php:89
 * @route '/api/supervisor/projects/{project}/reject'
 */
 const rejectForm = (args: { project: string | number | { id: string | number } } | [project: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
@@ -311,7 +311,7 @@ const rejectForm = (args: { project: string | number | { id: string | number } }
 
 /**
 * @see \App\Http\Controllers\SupervisorController::reject
-* @see app/Http/Controllers/SupervisorController.php:102
+* @see app/Http/Controllers/SupervisorController.php:89
 * @route '/api/supervisor/projects/{project}/reject'
 */
 rejectForm.post = (args: { project: string | number | { id: string | number } } | [project: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({

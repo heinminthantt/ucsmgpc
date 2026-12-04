@@ -106,7 +106,7 @@ index.form = indexForm
 
 /**
 * @see \App\Http\Controllers\LogbookController::store
-* @see app/Http/Controllers/LogbookController.php:40
+* @see app/Http/Controllers/LogbookController.php:42
 * @route '/api/projects/{project}/logbook'
 */
 export const store = (args: { project: string | number | { id: string | number } } | [project: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteDefinition<'post'> => ({
@@ -121,7 +121,7 @@ store.definition = {
 
 /**
 * @see \App\Http\Controllers\LogbookController::store
-* @see app/Http/Controllers/LogbookController.php:40
+* @see app/Http/Controllers/LogbookController.php:42
 * @route '/api/projects/{project}/logbook'
 */
 store.url = (args: { project: string | number | { id: string | number } } | [project: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions) => {
@@ -154,7 +154,7 @@ store.url = (args: { project: string | number | { id: string | number } } | [pro
 
 /**
 * @see \App\Http\Controllers\LogbookController::store
-* @see app/Http/Controllers/LogbookController.php:40
+* @see app/Http/Controllers/LogbookController.php:42
 * @route '/api/projects/{project}/logbook'
 */
 store.post = (args: { project: string | number | { id: string | number } } | [project: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteDefinition<'post'> => ({
@@ -164,7 +164,7 @@ store.post = (args: { project: string | number | { id: string | number } } | [pr
 
 /**
 * @see \App\Http\Controllers\LogbookController::store
-* @see app/Http/Controllers/LogbookController.php:40
+* @see app/Http/Controllers/LogbookController.php:42
 * @route '/api/projects/{project}/logbook'
 */
 const storeForm = (args: { project: string | number | { id: string | number } } | [project: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
@@ -174,7 +174,7 @@ const storeForm = (args: { project: string | number | { id: string | number } } 
 
 /**
 * @see \App\Http\Controllers\LogbookController::store
-* @see app/Http/Controllers/LogbookController.php:40
+* @see app/Http/Controllers/LogbookController.php:42
 * @route '/api/projects/{project}/logbook'
 */
 storeForm.post = (args: { project: string | number | { id: string | number } } | [project: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({

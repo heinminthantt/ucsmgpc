@@ -11,8 +11,8 @@ use Illuminate\Support\Facades\Mail;
 /**
  * Shared in-app + queued-email notification writer, mirroring the exact
  * pattern ProjectLifecycle uses privately (Phase 1). Used by Phase 2
- * features (examiner assignment, evaluation conflicts, deadline
- * reminders) so notifications stay consistent in shape.
+ * features (supervisor reassignment, deadline reminders) so
+ * notifications stay consistent in shape.
  */
 class Notifier
 {

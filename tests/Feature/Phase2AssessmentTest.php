@@ -6,7 +6,6 @@ use App\Models\AuditLog;
 use App\Models\Department;
 use App\Models\Project;
 use App\Models\ProjectNotification;
-use App\Models\RubricTemplate;
 use App\Models\Submission;
 use App\Models\Team;
 use App\Models\TeamUser;
@@ -16,10 +15,11 @@ use Illuminate\Support\Facades\Artisan;
 use Illuminate\Support\Facades\Mail;
 
 /**
- * Phase 2 (Assessment) tests: rubric scoring + weighted totals, the
- * examiner-confirmation rule, pass/fail dispute + dept admin resolution,
- * score visibility gating (spec D9), logbook, mid-review, defense records,
- * deadline reminders, cycle export, department board and audit logging.
+ * Phase 2 on the self-hosted branch (docs/PROJECT_SPACE.md): the lifecycle
+ * is APPROVAL ONLY. Grading (rubrics, scores, examiners, defense records,
+ * pass/fail, evaluation conflicts) was removed; these tests cover the
+ * approval-only final review, logbook, mid-review, deadline reminders,
+ * cycle export, department board, audit logging and publish overrides.
  */
 function phase2Department(): Department
 {
@@ -72,197 +72,92 @@ function phase2Project(Department $dept, AcademicCycle $cycle, User $supervisor,
 /** Drive a draft project through proposal acceptance to a submitted final. Returns the final Submission. */
 function phase2DriveToFinal($test, Project $project, User $leader, User $supervisor): Submission
 {
-    $test->actingAs($leader)->postJson("/data/projects/{$project->id}/submit", ['stage' => 'proposal'])->assertCreated();
+    $test->actingAs($leader)->postJson("/api/projects/{$project->id}/submit", ['stage' => 'proposal'])->assertCreated();
     $proposal = Submission::where('project_id', $project->id)->where('stage', 'proposal')->latest('id')->first();
-    $test->actingAs($supervisor)->postJson("/data/submissions/{$proposal->id}/review", ['decision' => 'accept'])->assertOk();
+    $test->actingAs($supervisor)->postJson("/api/submissions/{$proposal->id}/review", ['decision' => 'accept'])->assertOk();
     expect($project->refresh()->status)->toBe('in_progress');
 
-    $test->actingAs($leader)->postJson("/data/projects/{$project->id}/submit", ['stage' => 'final'])->assertCreated();
+    $test->actingAs($leader)->postJson("/api/projects/{$project->id}/submit", ['stage' => 'final'])->assertCreated();
 
     return Submission::where('project_id', $project->id)->where('stage', 'final')->latest('id')->first();
 }
 
-function phase2FullScores(int $base = 80): array
-{
-    return [
-        ['criterion_key' => 'problem_objectives', 'score' => $base],
-        ['criterion_key' => 'implementation', 'score' => $base],
-        ['criterion_key' => 'documentation', 'score' => $base],
-        ['criterion_key' => 'presentation_defense', 'score' => $base],
-        ['criterion_key' => 'teamwork_process', 'score' => $base],
-    ];
-}
+// ── Approval-only final review ──────────────────────────────────────────
 
-// ── Rubric math + default template ──────────────────────────────────────
-
-test('rubric weighted total math, renormalisation and empty case', function () {
-    $template = RubricTemplate::defaultTemplate();
-
-    // (100*.15 + 100*.35 + 50*.20 + 0*.20 + 100*.10) = 70
-    expect($template->weightedTotal([
-        'problem_objectives' => 100,
-        'implementation' => 100,
-        'documentation' => 50,
-        'presentation_defense' => 0,
-        'teamwork_process' => 100,
-    ]))->toBe(70.0)
-        // Partial scoring renormalises over the scored criteria only.
-        ->and($template->weightedTotal(['implementation' => 80]))->toBe(80.0)
-        ->and($template->weightedTotal([]))->toBeNull()
-        ->and((float) $template->pass_threshold)->toBe(50.0)
-        ->and($template->criteriaByKey())->toHaveCount(5);
-});
-
-test('creating a cycle without a template attaches the spec default rubric', function () {
-    $dept = phase2Department();
-    $deptAdmin = User::factory()->create(['role' => 'department_admin', 'department_id' => $dept->id]);
-
-    $response = $this->actingAs($deptAdmin)->postJson('/data/department/cycles', [
-        'department_id' => $dept->id,
-        'academic_year' => '2026-2027',
-        'semester' => 'Semester VI',
-        'proposal_deadline' => now()->addDays(7)->toDateString(),
-        'final_deadline' => now()->addDays(60)->toDateString(),
-    ])->assertCreated();
-
-    $cycle = AcademicCycle::find($response->json('id'));
-    expect($cycle->rubric_template_id)->not->toBeNull()
-        ->and($cycle->rubricTemplate->name)->toBe(RubricTemplate::DEFAULT_NAME);
-});
-
-// ── Examiner confirmation ───────────────────────────────────────────────
-
-test('examiner confirm flow: supervisor pass alone does not publish, examiner confirm does', function () {
-    Mail::fake();
+test('final review is approval only: the supervisor accept publishes, no scores involved', function () {
     $dept = phase2Department();
     $admin = User::factory()->create(['role' => 'admin']);
-    $deptAdmin = User::factory()->create(['role' => 'department_admin', 'department_id' => $dept->id]);
     $supervisor = User::factory()->create(['role' => 'supervisor', 'department_id' => $dept->id]);
-    $examiner = User::factory()->create(['role' => 'supervisor', 'department_id' => $dept->id]);
     $cycle = phase2Cycle($dept, $admin);
-    [$project, $leader] = phase2Project($dept, $cycle, $supervisor, 'UCS-201', 'Examiner Confirm Project');
+    [$project, $leader] = phase2Project($dept, $cycle, $supervisor, 'UCS-201', 'Approval Only Project');
     $final = phase2DriveToFinal($this, $project, $leader, $supervisor);
 
-    // Dept admin assigns the examiner; examiner is notified and queued.
-    $this->actingAs($deptAdmin)->postJson("/data/projects/{$project->id}/assign-examiner", ['examiner_id' => $examiner->id])
-        ->assertOk()->assertJsonPath('examinerId', $examiner->id);
-    expect(ProjectNotification::where('recipient_user_id', $examiner->id)->where('notification_type', 'examiner_assigned')->exists())->toBeTrue();
-    $this->actingAs($examiner)->getJson('/data/examiner/queue')
-        ->assertOk()->assertJsonFragment(['id' => $project->id]);
+    $this->actingAs($supervisor)->postJson("/api/submissions/{$final->id}/review", [
+        'decision' => 'accept',
+    ])->assertOk()->assertJsonPath('projectStatus', 'approved_published');
 
-    // Supervisor passes with scores: result must NOT be confirmed yet.
-    $scores = [
-        ['criterion_key' => 'problem_objectives', 'score' => 80],
-        ['criterion_key' => 'implementation', 'score' => 90],
-        ['criterion_key' => 'documentation', 'score' => 70],
-        ['criterion_key' => 'presentation_defense', 'score' => 60],
-        ['criterion_key' => 'teamwork_process', 'score' => 100],
-    ];
-    $this->actingAs($supervisor)->postJson("/data/submissions/{$final->id}/review", [
-        'decision' => 'pass', 'comment' => 'Strong work.', 'scores' => $scores,
-    ])->assertOk()
-        ->assertJsonPath('evaluation', 'pending_confirmation')
-        ->assertJsonPath('weightedTotal', 79.5);
-    expect($project->refresh()->status)->toBe('under_evaluation')
-        ->and($final->refresh()->status)->toBe('submitted');
-
-    // Student cannot see the scores before confirmation (spec D9).
-    $history = $this->actingAs($leader)->getJson("/data/projects/{$project->id}/submissions")->assertOk()->json();
-    $finalEntry = collect($history)->firstWhere('stage', 'final');
-    expect($finalEntry['reviews'][0])->not->toHaveKey('scores');
-
-    $evaluation = $this->actingAs($leader)->getJson("/data/projects/{$project->id}/evaluation")->assertOk();
-    $evaluation->assertJsonPath('resultConfirmed', false);
-    expect($evaluation->json('reviews.0.scores'))->toBeNull();
-
-    // Examiner confirms the pass: now the project publishes.
-    $this->actingAs($examiner)->postJson("/data/submissions/{$final->id}/review", [
-        'decision' => 'pass', 'comment' => 'Confirmed.', 'scores' => phase2FullScores(75),
-    ])->assertOk()->assertJsonPath('evaluation', 'confirmed');
     expect($project->refresh()->status)->toBe('approved_published')
-        ->and($project->approval_status)->toBe('approved')
-        ->and($final->refresh()->status)->toBe('accepted');
+        ->and($project->published_at)->not->toBeNull();
 
-    // After confirmation the student can see scores and totals.
-    $evaluation = $this->actingAs($leader)->getJson("/data/projects/{$project->id}/evaluation")->assertOk();
-    $evaluation->assertJsonPath('resultConfirmed', true);
-    $supReview = collect($evaluation->json('reviews'))->firstWhere('reviewer_role', 'supervisor');
-    expect($supReview['weightedTotal'])->toBe(79.5)
-        ->and($supReview['scores'])->toHaveCount(5);
+    // The published project is in the public catalog.
+    $this->getJson("/api/projects/{$project->id}")->assertOk();
 });
 
-test('without an examiner the supervisor final decision stands alone', function () {
+test('final request_changes and decline send the project back for revision, and resubmission can be approved', function () {
     $dept = phase2Department();
     $admin = User::factory()->create(['role' => 'admin']);
     $supervisor = User::factory()->create(['role' => 'supervisor', 'department_id' => $dept->id]);
     $cycle = phase2Cycle($dept, $admin);
-    [$project, $leader] = phase2Project($dept, $cycle, $supervisor, 'UCS-202', 'Solo Decision Project');
+    [$project, $leader] = phase2Project($dept, $cycle, $supervisor, 'UCS-202', 'Revision Project');
     $final = phase2DriveToFinal($this, $project, $leader, $supervisor);
 
-    $this->actingAs($supervisor)->postJson("/data/submissions/{$final->id}/review", [
-        'decision' => 'pass', 'scores' => phase2FullScores(66),
-    ])->assertOk()->assertJsonPath('evaluation', 'confirmed');
-    expect($project->refresh()->status)->toBe('approved_published');
+    // A negative decision without a comment is rejected.
+    $this->actingAs($supervisor)->postJson("/api/submissions/{$final->id}/review", [
+        'decision' => 'request_changes',
+    ])->assertStatus(422);
+
+    $this->actingAs($supervisor)->postJson("/api/submissions/{$final->id}/review", [
+        'decision' => 'request_changes', 'comment' => 'The report needs a results chapter.',
+    ])->assertOk()->assertJsonPath('projectStatus', 'revision_required');
+
+    // Team edits the space and resubmits the final stage (a new version).
+    $this->actingAs($leader)->postJson("/api/projects/{$project->id}/submit", ['stage' => 'final'])->assertCreated();
+    $final2 = Submission::where('project_id', $project->id)->where('stage', 'final')->latest('id')->first();
+    expect($final2->version)->toBeGreaterThan($final->version);
+
+    $this->actingAs($supervisor)->postJson("/api/submissions/{$final2->id}/review", [
+        'decision' => 'accept',
+    ])->assertOk()->assertJsonPath('projectStatus', 'approved_published');
 });
 
-test('rubric scores are validated against the template criteria and max', function () {
+test('grading decisions are no longer accepted by the review endpoint', function () {
     $dept = phase2Department();
     $admin = User::factory()->create(['role' => 'admin']);
     $supervisor = User::factory()->create(['role' => 'supervisor', 'department_id' => $dept->id]);
     $cycle = phase2Cycle($dept, $admin);
-    [$project, $leader] = phase2Project($dept, $cycle, $supervisor, 'UCS-203', 'Score Validation Project');
+    [$project, $leader] = phase2Project($dept, $cycle, $supervisor, 'UCS-203', 'No Grading Project');
     $final = phase2DriveToFinal($this, $project, $leader, $supervisor);
 
-    $this->actingAs($supervisor)->postJson("/data/submissions/{$final->id}/review", [
-        'decision' => 'pass',
-        'scores' => [['criterion_key' => 'implementation', 'score' => 101]],
-    ])->assertStatus(422);
-
-    $this->actingAs($supervisor)->postJson("/data/submissions/{$final->id}/review", [
-        'decision' => 'pass',
-        'scores' => [['criterion_key' => 'not_a_criterion', 'score' => 10]],
-    ])->assertStatus(422);
-
+    foreach (['pass', 'fail', 'revision_required'] as $decision) {
+        $this->actingAs($supervisor)->postJson("/api/submissions/{$final->id}/review", [
+            'decision' => $decision, 'comment' => 'x',
+        ])->assertStatus(422);
+    }
     expect($project->refresh()->status)->toBe('final_submitted');
 });
 
-// ── Disagreement + resolution ───────────────────────────────────────────
-
-test('pass vs fail disagreement flags a conflict and a dept admin resolves it', function () {
-    Mail::fake();
+test('grading endpoints are gone', function () {
     $dept = phase2Department();
     $admin = User::factory()->create(['role' => 'admin']);
-    $deptAdmin = User::factory()->create(['role' => 'department_admin', 'department_id' => $dept->id]);
     $supervisor = User::factory()->create(['role' => 'supervisor', 'department_id' => $dept->id]);
-    $examiner = User::factory()->create(['role' => 'supervisor', 'department_id' => $dept->id]);
     $cycle = phase2Cycle($dept, $admin);
-    [$project, $leader] = phase2Project($dept, $cycle, $supervisor, 'UCS-204', 'Disputed Project');
-    $project->update(['examiner_id' => $examiner->id]);
-    $final = phase2DriveToFinal($this, $project, $leader, $supervisor);
+    [$project] = phase2Project($dept, $cycle, $supervisor, 'UCS-204', 'Gone Endpoints Project');
 
-    $this->actingAs($supervisor)->postJson("/data/submissions/{$final->id}/review", [
-        'decision' => 'pass', 'scores' => phase2FullScores(90),
-    ])->assertOk()->assertJsonPath('evaluation', 'pending_confirmation');
-
-    $this->actingAs($examiner)->postJson("/data/submissions/{$final->id}/review", [
-        'decision' => 'fail', 'comment' => 'Not defensible.', 'scores' => phase2FullScores(20),
-    ])->assertOk()->assertJsonPath('evaluation', 'conflict');
-
-    expect($project->refresh()->status)->toBe('under_evaluation')
-        ->and($project->evaluation_conflict)->toBeTrue()
-        ->and(ProjectNotification::where('recipient_user_id', $deptAdmin->id)->where('notification_type', 'evaluation_conflict')->exists())->toBeTrue();
-
-    // A plain student cannot resolve; the dept admin can.
-    $this->actingAs($leader)->postJson("/data/projects/{$project->id}/resolve-evaluation", [
-        'result' => 'pass', 'comment' => 'Let it pass.',
-    ])->assertForbidden();
-
-    $this->actingAs($deptAdmin)->postJson("/data/projects/{$project->id}/resolve-evaluation", [
-        'result' => 'revision_required', 'comment' => 'Fix the report and resubmit.',
-    ])->assertOk()->assertJsonPath('status', 'revision_required');
-
-    expect($project->refresh()->evaluation_conflict)->toBeFalse()
-        ->and(AuditLog::where('action', 'evaluation.dispute_resolved')->where('subject_id', $project->id)->exists())->toBeTrue();
+    $this->actingAs($admin)->getJson('/api/rubric-templates')->assertNotFound();
+    $this->actingAs($admin)->getJson("/api/projects/{$project->id}/evaluation")->assertNotFound();
+    $this->actingAs($admin)->postJson("/api/projects/{$project->id}/assign-examiner", ['examiner_id' => $supervisor->id])->assertNotFound();
+    $this->actingAs($admin)->postJson("/api/projects/{$project->id}/defense", ['scheduled_at' => now()->addDay()->toDateTimeString()])->assertNotFound();
+    $this->actingAs($supervisor)->getJson('/api/examiner/queue')->assertNotFound();
 });
 
 // ── Logbook ─────────────────────────────────────────────────────────────
@@ -275,18 +170,18 @@ test('logbook is append-only for team members and hidden from other teams', func
     [$project, $leader] = phase2Project($dept, $cycle, $supervisor, 'UCS-205', 'Logbook Project');
     [, $otherLeader] = phase2Project($dept, $cycle, $supervisor, 'UCS-206', 'Other Team Project');
 
-    $this->actingAs($leader)->postJson("/data/projects/{$project->id}/logbook", [
+    $this->actingAs($leader)->postJson("/api/projects/{$project->id}/logbook", [
         'body' => 'Finished the database schema.', 'link' => 'https://github.com/example/x/commit/1',
     ])->assertCreated()->assertJsonPath('authorName', $leader->name);
 
-    $this->actingAs($leader)->getJson("/data/projects/{$project->id}/logbook")
+    $this->actingAs($leader)->getJson("/api/projects/{$project->id}/logbook")
         ->assertOk()->assertJsonCount(1)->assertJsonFragment(['body' => 'Finished the database schema.']);
 
-    $this->actingAs($supervisor)->getJson("/data/projects/{$project->id}/logbook")->assertOk()->assertJsonCount(1);
+    $this->actingAs($supervisor)->getJson("/api/projects/{$project->id}/logbook")->assertOk()->assertJsonCount(1);
 
     // Another team's student can neither read nor write.
-    $this->actingAs($otherLeader)->getJson("/data/projects/{$project->id}/logbook")->assertNotFound();
-    $this->actingAs($otherLeader)->postJson("/data/projects/{$project->id}/logbook", ['body' => 'Intrusion'])
+    $this->actingAs($otherLeader)->getJson("/api/projects/{$project->id}/logbook")->assertNotFound();
+    $this->actingAs($otherLeader)->postJson("/api/projects/{$project->id}/logbook", ['body' => 'Intrusion'])
         ->assertForbidden();
 });
 
@@ -299,15 +194,15 @@ test('mid-review flow: summary required, feedback required, returns to in_progre
     $cycle = phase2Cycle($dept, $admin);
     [$project, $leader] = phase2Project($dept, $cycle, $supervisor, 'UCS-207', 'Mid Review Project');
 
-    $this->actingAs($leader)->postJson("/data/projects/{$project->id}/submit", ['stage' => 'proposal'])->assertCreated();
+    $this->actingAs($leader)->postJson("/api/projects/{$project->id}/submit", ['stage' => 'proposal'])->assertCreated();
     $proposal = Submission::where('project_id', $project->id)->where('stage', 'proposal')->first();
-    $this->actingAs($supervisor)->postJson("/data/submissions/{$proposal->id}/review", ['decision' => 'accept'])->assertOk();
+    $this->actingAs($supervisor)->postJson("/api/submissions/{$proposal->id}/review", ['decision' => 'accept'])->assertOk();
 
     // No progress summary -> blocked by the mid checklist.
-    $this->actingAs($leader)->postJson("/data/projects/{$project->id}/submit", ['stage' => 'mid_review'])
+    $this->actingAs($leader)->postJson("/api/projects/{$project->id}/submit", ['stage' => 'mid_review'])
         ->assertStatus(422)->assertJsonFragment(['missing' => ['progress summary']]);
 
-    $this->actingAs($leader)->postJson("/data/projects/{$project->id}/submit", [
+    $this->actingAs($leader)->postJson("/api/projects/{$project->id}/submit", [
         'stage' => 'mid_review', 'payload' => ['progress_summary' => 'Prototype done, testing next.'],
     ])->assertCreated();
     expect($project->refresh()->status)->toBe('mid_review_submitted');
@@ -315,39 +210,13 @@ test('mid-review flow: summary required, feedback required, returns to in_progre
     $mid = Submission::where('project_id', $project->id)->where('stage', 'mid_review')->first();
 
     // Feedback is required even for an on-track accept.
-    $this->actingAs($supervisor)->postJson("/data/submissions/{$mid->id}/review", ['decision' => 'accept'])
+    $this->actingAs($supervisor)->postJson("/api/submissions/{$mid->id}/review", ['decision' => 'accept'])
         ->assertStatus(422);
 
-    $this->actingAs($supervisor)->postJson("/data/submissions/{$mid->id}/review", [
+    $this->actingAs($supervisor)->postJson("/api/submissions/{$mid->id}/review", [
         'decision' => 'accept', 'comment' => 'On track.',
     ])->assertOk();
     expect($project->refresh()->status)->toBe('in_progress');
-});
-
-// ── Defense records ─────────────────────────────────────────────────────
-
-test('defense record can be created by the examiner and shows in the evaluation view', function () {
-    $dept = phase2Department();
-    $admin = User::factory()->create(['role' => 'admin']);
-    $supervisor = User::factory()->create(['role' => 'supervisor', 'department_id' => $dept->id]);
-    $examiner = User::factory()->create(['role' => 'supervisor', 'department_id' => $dept->id]);
-    $cycle = phase2Cycle($dept, $admin);
-    [$project, $leader] = phase2Project($dept, $cycle, $supervisor, 'UCS-208', 'Defense Project');
-    $project->update(['examiner_id' => $examiner->id]);
-
-    $this->actingAs($examiner)->postJson("/data/projects/{$project->id}/defense", [
-        'scheduled_at' => now()->addDays(5)->toDateTimeString(),
-        'venue' => 'Room 204',
-        'panel' => [$examiner->id, $supervisor->id],
-        'note' => 'Bring printed reports.',
-    ])->assertCreated()->assertJsonPath('venue', 'Room 204');
-
-    $this->actingAs($leader)->postJson("/data/projects/{$project->id}/defense", [
-        'scheduled_at' => now()->addDays(6)->toDateTimeString(),
-    ])->assertForbidden();
-
-    $this->actingAs($leader)->getJson("/data/projects/{$project->id}/evaluation")
-        ->assertOk()->assertJsonPath('defense.venue', 'Room 204');
 });
 
 // ── Deadline reminders ──────────────────────────────────────────────────
@@ -386,22 +255,22 @@ test('cycle export contains the project row and respects department scope', func
     $cycle = phase2Cycle($dept, $admin);
     [$project, $leader] = phase2Project($dept, $cycle, $supervisor, 'UCS-210', 'Exportable Project');
     $final = phase2DriveToFinal($this, $project, $leader, $supervisor);
-    $this->actingAs($supervisor)->postJson("/data/submissions/{$final->id}/review", [
-        'decision' => 'pass', 'scores' => phase2FullScores(80),
+    $this->actingAs($supervisor)->postJson("/api/submissions/{$final->id}/review", [
+        'decision' => 'accept',
     ])->assertOk();
 
-    $csv = $this->actingAs($deptAdmin)->get("/data/cycles/{$cycle->id}/export?format=csv")->assertOk();
+    $csv = $this->actingAs($deptAdmin)->get("/api/cycles/{$cycle->id}/export?format=csv")->assertOk();
     $content = $csv->streamedContent();
     expect($content)->toContain('Exportable Project')
         ->and($content)->toContain($leader->name)
         ->and($content)->toContain('UCS-210')
-        ->and($content)->toContain('80.00')
-        ->and($content)->toContain('Pass (published)');
+        ->and($content)->toContain('Approved (published)')
+        ->and($content)->not->toContain('rubric');
 
-    $json = $this->actingAs($deptAdmin)->getJson("/data/cycles/{$cycle->id}/export?format=json")->assertOk();
-    expect($json->json('rows.0.Weighted rubric total'))->toBe('80.00');
+    $json = $this->actingAs($deptAdmin)->getJson("/api/cycles/{$cycle->id}/export?format=json")->assertOk();
+    expect($json->json('rows.0.Result'))->toBe('Approved (published)');
 
-    $this->actingAs($otherAdmin)->getJson("/data/cycles/{$cycle->id}/export")->assertForbidden();
+    $this->actingAs($otherAdmin)->getJson("/api/cycles/{$cycle->id}/export")->assertForbidden();
 });
 
 test('department board returns counts and the project list', function () {
@@ -412,7 +281,7 @@ test('department board returns counts and the project list', function () {
     $cycle = phase2Cycle($dept, $admin);
     [$project] = phase2Project($dept, $cycle, $supervisor, 'UCS-211', 'Board Project');
 
-    $response = $this->actingAs($deptAdmin)->getJson("/data/department/board?cycle_id={$cycle->id}")->assertOk();
+    $response = $this->actingAs($deptAdmin)->getJson("/api/department/board?cycle_id={$cycle->id}")->assertOk();
     $response->assertJsonPath('total', 1)->assertJsonPath('counts.draft', 1);
     expect($response->json('projects.0.title'))->toBe('Board Project')
         ->and($response->json('projects.0.waitingOver7Days'))->toBeFalse();
@@ -424,17 +293,17 @@ test('role change writes an audit log row', function () {
     $admin = User::factory()->create(['role' => 'admin']);
     $student = User::factory()->create(['role' => 'user']);
 
-    $this->actingAs($admin)->putJson("/data/admin/users/{$student->id}/role", ['role' => 'supervisor'])->assertOk();
+    $this->actingAs($admin)->putJson("/api/admin/users/{$student->id}/role", ['role' => 'supervisor'])->assertOk();
 
     $log = AuditLog::where('action', 'user.role_changed')->where('subject_id', $student->id)->first();
     expect($log)->not->toBeNull()
         ->and($log->actor_id)->toBe($admin->id)
         ->and($log->meta_json['to'])->toBe('supervisor');
 
-    $this->actingAs($admin)->getJson('/data/audit-logs')->assertOk()->assertJsonFragment(['action' => 'user.role_changed']);
+    $this->actingAs($admin)->getJson('/api/audit-logs')->assertOk()->assertJsonFragment(['action' => 'user.role_changed']);
 });
 
-test('unpublish hides the confirmed result and publish restores it, both audited', function () {
+test('unpublish returns the project to final review and publish restores it, both audited', function () {
     $dept = phase2Department();
     $admin = User::factory()->create(['role' => 'admin']);
     $deptAdmin = User::factory()->create(['role' => 'department_admin', 'department_id' => $dept->id]);
@@ -442,17 +311,18 @@ test('unpublish hides the confirmed result and publish restores it, both audited
     $cycle = phase2Cycle($dept, $admin);
     [$project, $leader] = phase2Project($dept, $cycle, $supervisor, 'UCS-212', 'Publish Toggle Project');
     $final = phase2DriveToFinal($this, $project, $leader, $supervisor);
-    $this->actingAs($supervisor)->postJson("/data/submissions/{$final->id}/review", [
-        'decision' => 'pass', 'scores' => phase2FullScores(70),
+    $this->actingAs($supervisor)->postJson("/api/submissions/{$final->id}/review", [
+        'decision' => 'accept',
     ])->assertOk();
     expect($project->refresh()->status)->toBe('approved_published');
 
-    $this->actingAs($deptAdmin)->postJson("/data/projects/{$project->id}/unpublish")
-        ->assertOk()->assertJsonPath('status', 'under_evaluation');
-    $this->actingAs($leader)->getJson("/data/projects/{$project->id}/evaluation")
-        ->assertOk()->assertJsonPath('resultConfirmed', false);
+    $this->actingAs($deptAdmin)->postJson("/api/projects/{$project->id}/unpublish")
+        ->assertOk()->assertJsonPath('status', 'final_submitted');
 
-    $this->actingAs($deptAdmin)->postJson("/data/projects/{$project->id}/publish")
+    // No longer in the public catalog.
+    $this->getJson("/api/projects/{$project->id}")->assertNotFound();
+
+    $this->actingAs($deptAdmin)->postJson("/api/projects/{$project->id}/publish")
         ->assertOk()->assertJsonPath('status', 'approved_published');
 
     expect(AuditLog::where('action', 'project.unpublished')->where('subject_id', $project->id)->exists())->toBeTrue()

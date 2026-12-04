@@ -7,7 +7,9 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 class Comment extends Model
 {
-    protected $fillable = ['project_id', 'user_id', 'comment'];
+    public const SECTIONS = ['general', 'overview', 'proposal', 'logbook', 'files', 'final'];
+
+    protected $fillable = ['project_id', 'user_id', 'comment', 'section'];
 
     public function project(): BelongsTo
     {

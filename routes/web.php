@@ -7,20 +7,17 @@ use App\Http\Controllers\CohortImportController;
 use App\Http\Controllers\CommentController;
 use App\Http\Controllers\CourseController;
 use App\Http\Controllers\DepartmentController;
-use App\Http\Controllers\EvaluationController;
 use App\Http\Controllers\InviteActivationController;
 use App\Http\Controllers\LogbookController;
 use App\Http\Controllers\NotificationController;
 use App\Http\Controllers\ProjectController;
+use App\Http\Controllers\ProjectSpaceController;
 use App\Http\Controllers\ReactionController;
-use App\Http\Controllers\RubricTemplateController;
 use App\Http\Controllers\SavedProjectController;
 use App\Http\Controllers\SubmissionController;
 use App\Http\Controllers\SupervisorController;
 use App\Http\Controllers\TeamController;
 use App\Http\Controllers\UserController;
-use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Artisan;
 use Illuminate\Support\Facades\Route;
 
 // Welcome / landing
@@ -36,12 +33,10 @@ Route::get('/departments/{department}', [DepartmentController::class, 'publicPag
 Route::get('/supervisors/{user}', [UserController::class, 'publicSupervisorPage'])->name('supervisors.show-page');
 
 // ─── Public API (no auth required for browsing) ──────────────────────────────
-// NOTE: the prefix is 'data', not 'api', on purpose. On Vercel the /api
-// directory is reserved for serverless functions (our entry point lives at
-// api/index.php), so every application route under /api/* is swallowed by
-// the platform and 404s. Do not rename this back to 'api' while the site
-// is hosted on Vercel.
-Route::prefix('data')->group(function () {
+// Self-hosted branch: the JSON API lives under /api. (On the Vercel demo
+// branch this prefix was 'data' because Vercel reserves /api for serverless
+// functions; a real server has no such reservation.)
+Route::prefix('api')->group(function () {
     Route::get('/projects/search', [ProjectController::class, 'search'])->name('api.projects.search');
     Route::get('/projects/{project}', [ProjectController::class, 'show'])->name('api.projects.show');
     Route::get('/departments', [DepartmentController::class, 'index'])->name('api.departments.index');
@@ -68,6 +63,9 @@ Route::middleware(['auth', 'verified'])->group(function () {
     // Phase 1: My project (stage draft/submit + submission history)
     Route::inertia('/projects/my', 'projects/my')->name('projects.my');
 
+    // Project Space (docs/PROJECT_SPACE.md): the persistent workspace page
+    Route::get('/projects/{project}/space', [ProjectSpaceController::class, 'page'])->name('projects.space');
+
     // Saved Projects (page)
     Route::get('/saved-projects', [SavedProjectController::class, 'index'])->name('saved.index');
 
@@ -92,18 +90,13 @@ Route::middleware(['auth', 'verified'])->group(function () {
         Route::inertia('/department', 'department/index')->name('department.index');
     });
 
-    // Phase 3: examiner queue page (supervisors act as examiners, spec 3.1)
-    Route::middleware('role:supervisor')->group(function () {
-        Route::inertia('/examiner', 'examiner/index')->name('examiner.index');
-    });
-
     // Phase 3: audit log page (dept admins + admins; endpoint enforces scope)
     Route::middleware('role:department_admin')->group(function () {
         Route::inertia('/audit-log', 'audit/index')->name('audit.index');
     });
 
     // ─── Auth-protected API ───────────────────────────────────────────────────
-    Route::prefix('data')->group(function () {
+    Route::prefix('api')->group(function () {
 
         // Current user
         Route::get('/users/me', [UserController::class, 'me'])->name('api.users.me');
@@ -197,6 +190,11 @@ Route::middleware(['auth', 'verified'])->group(function () {
         Route::post('/team-invites/{invite}/confirm', [TeamController::class, 'confirmInvite']);
         Route::post('/team-invites/{invite}/decline', [TeamController::class, 'declineInvite']);
 
+        // ─── Project Space payload + in-space file uploads ─────────────────
+        Route::get('/projects/{project}/space', [ProjectSpaceController::class, 'show'])->name('api.projects.space');
+        Route::post('/projects/{project}/files', [ProjectSpaceController::class, 'uploadFile']);
+        Route::delete('/projects/{project}/files/{file}', [ProjectSpaceController::class, 'deleteFile']);
+
         // ─── Phase 1: Stage submissions and reviews ──────────────────────────
         Route::put('/projects/{project}/draft', [SubmissionController::class, 'saveDraft']);
         Route::post('/projects/{project}/submit', [SubmissionController::class, 'submit']);
@@ -204,30 +202,21 @@ Route::middleware(['auth', 'verified'])->group(function () {
         Route::get('/projects/{project}/submissions', [SubmissionController::class, 'index']);
         Route::post('/submissions/{submission}/review', [SubmissionController::class, 'review']);
 
-        // ── Phase 2: assessment (rubric, examiner, logbook, defense) ──
-        Route::get('/projects/{project}/evaluation', [EvaluationController::class, 'show']);
-        Route::post('/projects/{project}/assign-examiner', [EvaluationController::class, 'assignExaminer']);
-        Route::post('/projects/{project}/resolve-evaluation', [EvaluationController::class, 'resolveEvaluation']);
-        Route::post('/projects/{project}/publish', [EvaluationController::class, 'publish']);
-        Route::post('/projects/{project}/unpublish', [EvaluationController::class, 'unpublish']);
-        Route::post('/projects/{project}/reassign-supervisor', [EvaluationController::class, 'reassignSupervisor']);
-        Route::get('/examiner/queue', [EvaluationController::class, 'queue']);
+        // ── Project Space: publish overrides + logbook (approval only) ──
+        Route::post('/projects/{project}/publish', [ProjectController::class, 'publish']);
+        Route::post('/projects/{project}/unpublish', [ProjectController::class, 'unpublish']);
+        Route::post('/projects/{project}/reassign-supervisor', [ProjectController::class, 'reassignSupervisor']);
         Route::get('/projects/{project}/logbook', [LogbookController::class, 'index']);
         Route::post('/projects/{project}/logbook', [LogbookController::class, 'store']);
-        Route::get('/projects/{project}/defense', [EvaluationController::class, 'defenses']);
-        Route::post('/projects/{project}/defense', [EvaluationController::class, 'storeDefense']);
 
         // ── Phase 2: cycle export, department board, audit log reads ──
         Route::get('/cycles/{cycle}/export', [AcademicCycleController::class, 'export']);
         Route::get('/department/board', [AcademicCycleController::class, 'board']);
         Route::get('/audit-logs', [AuditLogController::class, 'index']);
 
-        // ── Phase 3: featured toggle, analytics, rubric templates ──
+        // ── Phase 3: featured toggle, analytics ──
         Route::post('/projects/{project}/feature', [ProjectController::class, 'feature']);
         Route::get('/department/analytics', [AcademicCycleController::class, 'analytics']);
-        Route::get('/rubric-templates', [RubricTemplateController::class, 'index']);
-        Route::post('/rubric-templates', [RubricTemplateController::class, 'store']);
-        Route::put('/rubric-templates/{template}', [RubricTemplateController::class, 'update']);
 
         // Supervisor
         Route::middleware('role:supervisor')->prefix('supervisor')->group(function () {
@@ -238,15 +227,8 @@ Route::middleware(['auth', 'verified'])->group(function () {
     });
 });
 
-// Vercel Cron target for the daily deadline reminders (there is no scheduler
-// process on serverless). Vercel sends the CRON_SECRET env var as a Bearer
-// token; reject anything else.
-Route::get('/cron/reminders', function (Request $request) {
-    $secret = (string) env('CRON_SECRET');
-    abort_if($secret === '' || ! hash_equals($secret, (string) $request->bearerToken()), 403);
-    Artisan::call('reminders:send');
-
-    return response('ok');
-});
+// Deadline reminders run through the Laravel scheduler (routes/console.php)
+// via a real cron entry on the server; the old Vercel Cron HTTP endpoint
+// from the demo branch is gone.
 
 require __DIR__.'/settings.php';

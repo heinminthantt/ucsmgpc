@@ -38,7 +38,6 @@ export interface Project {
     status?: string;
     cycleId?: number;
     teamId?: number;
-    examinerId?: number;
     publishedAt?: string;
     coverImageUrl?: string;
     academic_year?: string;
@@ -75,6 +74,7 @@ export interface Comment {
     userName?: string;
     userAvatar?: string;
     comment: string;
+    section?: string;
     createdAt: string;
 }
 

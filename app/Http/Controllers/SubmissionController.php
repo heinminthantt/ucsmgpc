@@ -9,7 +9,6 @@ use App\Models\Submission;
 use App\Models\User;
 use App\Rules\DemoVideoUrlRule;
 use App\Rules\GitHubLink;
-use App\Services\EvaluationService;
 use App\Services\GitHubLinkChecker;
 use App\Services\ProjectLifecycle;
 use Illuminate\Http\JsonResponse;
@@ -20,10 +19,10 @@ use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Storage;
 
 /**
- * Stage flow for the reimagined lifecycle (spec 10.3 / 10.4):
+ * Stage flow for the Project Space lifecycle (docs/PROJECT_SPACE.md):
  * draft saving, versioned stage submission, version history, and the
- * supervisor/examiner review endpoint. All project status changes go
- * through App\Services\ProjectLifecycle.
+ * supervisor review endpoint (approval only, no grading). All project
+ * status changes go through App\Services\ProjectLifecycle.
  */
 class SubmissionController extends Controller
 {
@@ -234,15 +233,8 @@ class SubmissionController extends Controller
         }
 
         $viewer = Auth::user();
-        // Rubric scores are visible to staff at any time, and to the team
-        // only once the final result is confirmed (spec D9). Never public:
-        // this endpoint already requires canBeViewedBy().
-        $isStaffViewer = $viewer->isAdmin() || $viewer->isSupervisor() || $viewer->isDepartmentAdmin();
-        $showScores = $isStaffViewer || $project->resultIsConfirmed();
-        $template = $project->rubricTemplate();
-
         $submissions = $project->submissions()
-            ->with(['submitter:id,name', 'reviews.reviewer:id,name', 'reviews.scores', 'files'])
+            ->with(['submitter:id,name', 'reviews.reviewer:id,name', 'files'])
             ->orderBy('stage')
             ->orderByDesc('version')
             ->get()
@@ -258,44 +250,32 @@ class SubmissionController extends Controller
                 'files' => $s->files->map(fn ($f) => [
                     'id' => $f->id, 'name' => $f->original_name, 'kind' => $f->kind, 'url' => $f->file_path,
                 ])->values(),
-                'reviews' => $s->reviews->map(fn ($r) => array_filter([
+                'reviews' => $s->reviews->map(fn ($r) => [
                     'id' => $r->id,
                     'reviewerName' => $r->reviewer?->name,
                     'reviewer_role' => $r->reviewer_role,
                     'decision' => $r->decision,
                     'comment' => $r->comment,
                     'createdAt' => $r->created_at?->toISOString(),
-                    // A reviewer always sees their own scores; everyone
-                    // else follows the D9 gate above.
-                    'scores' => ($showScores || $r->reviewer_id === $viewer->id)
-                        ? $r->scores->map(fn ($score) => [
-                            'criterion_key' => $score->criterion_key,
-                            'score' => (float) $score->score,
-                            'comment' => $score->comment,
-                        ])->values()
-                        : null,
-                    'weightedTotal' => ($showScores || $r->reviewer_id === $viewer->id)
-                        ? $template->weightedTotal($r->scoresByKey())
-                        : null,
-                ], fn ($v) => $v !== null))->values(),
+                ])->values(),
             ]);
 
         return response()->json($submissions);
     }
 
     /**
-     * Review one submission version.
-     * Body: { decision: accept|request_changes|decline|pass|revision_required|fail, comment? }
+     * Review one submission version (approval only — no grading).
+     * Body: { decision: accept|request_changes|decline, comment? }
      * Comment is required for negative decisions (spec RV2).
-     * Only the assigned supervisor, the assigned examiner, an admin, or a
+     * Only the assigned supervisor, an admin, or a
      * department admin of the project's department may review.
      */
-    public function review(Request $request, Submission $submission, ProjectLifecycle $lifecycle, EvaluationService $evaluation): JsonResponse
+    public function review(Request $request, Submission $submission, ProjectLifecycle $lifecycle): JsonResponse
     {
         $project = $submission->project;
         $reviewer = Auth::user();
 
-        $isAssigned = $project->supervisor_id === $reviewer->id || $project->examiner_id === $reviewer->id;
+        $isAssigned = $project->supervisor_id === $reviewer->id;
         $isDeptAdmin = $reviewer->isDepartmentAdmin() && $reviewer->department_id
             && (int) $reviewer->department_id === (int) $project->department_id;
         if (! $isAssigned && ! $isDeptAdmin && ! $reviewer->isAdmin()) {
@@ -305,16 +285,9 @@ class SubmissionController extends Controller
         $validated = $request->validate([
             'decision' => 'required|in:'.implode(',', Review::DECISIONS),
             'comment' => 'nullable|string|max:2000',
-            // Phase 2 rubric scores (final stage only):
-            // [{criterion_key, score, comment?}]
-            'scores' => 'nullable|array',
-            'scores.*.criterion_key' => 'required_with:scores|string',
-            'scores.*.score' => 'required_with:scores|numeric',
-            'scores.*.comment' => 'nullable|string|max:1000',
         ]);
         $decision = $validated['decision'];
         $comment = $validated['comment'] ?? null;
-        $scores = $validated['scores'] ?? [];
 
         if (in_array($decision, Review::COMMENT_REQUIRED_FOR, true) && blank($comment)) {
             return response()->json(['message' => 'A comment is required for this decision.'], 422);
@@ -326,50 +299,8 @@ class SubmissionController extends Controller
             return response()->json(['message' => 'Mid-review feedback (a comment) is required.'], 422);
         }
 
-        if ($scores && $submission->stage !== 'final') {
-            return response()->json(['message' => 'Rubric scores only apply to final submissions.'], 422);
-        }
-
         if ($submission->status !== 'submitted') {
             return response()->json(['message' => 'This submission version has already been reviewed.'], 422);
-        }
-
-        // ── Final stage: rubric scoring + examiner confirmation rules ──
-        // Handled by EvaluationService (spec 6.7 / 7). The submission stays
-        // 'submitted' until the result is confirmed, so the second reviewer
-        // can still review the same version.
-        if ($submission->stage === 'final') {
-            try {
-                [$review, $outcome] = DB::transaction(function () use ($submission, $project, $reviewer, $decision, $comment, $scores, $evaluation) {
-                    $review = Review::updateOrCreate(
-                        ['submission_id' => $submission->id, 'reviewer_id' => $reviewer->id],
-                        [
-                            'reviewer_role' => $this->reviewerRole($project, $reviewer),
-                            'decision' => $decision,
-                            'comment' => $comment,
-                        ]
-                    );
-
-                    if ($scores) {
-                        $evaluation->storeScores($review, $project, $scores);
-                    }
-
-                    $outcome = $evaluation->applyFinalReview($project, $submission, $review, $reviewer);
-
-                    return [$review, $outcome];
-                });
-            } catch (\InvalidArgumentException $e) {
-                return response()->json(['message' => $e->getMessage()], 422);
-            }
-
-            return response()->json([
-                'id' => $review->id,
-                'submissionId' => $submission->id,
-                'decision' => $review->decision,
-                'projectStatus' => $project->refresh()->status,
-                'evaluation' => $outcome,
-                'weightedTotal' => $project->rubricTemplate()->weightedTotal($review->load('scores')->scoresByKey()),
-            ]);
         }
 
         // Map (stage, decision) to a submission status + lifecycle target.
@@ -417,9 +348,10 @@ class SubmissionController extends Controller
     }
 
     /**
-     * Used for proposal and mid_review stages. Final-stage decisions do NOT
-     * come through here since Phase 2: EvaluationService owns them (the
-     * 'final' arm below is kept only as documentation of the result mapping).
+     * Maps (stage, decision) to a submission status + lifecycle target.
+     * Approval only: a final accept publishes, request_changes and decline
+     * both send the project back as revision_required so the team can fix
+     * the space and resubmit (there is no fail state without grading).
      *
      * @return array{0: ?string, 1: ?string} [submission status, lifecycle target]
      */
@@ -440,9 +372,9 @@ class SubmissionController extends Controller
                 default => [null, null],
             },
             'final' => match ($decision) {
-                'accept', 'pass' => ['accepted', 'approved_published'],
-                'request_changes', 'revision_required' => ['changes_requested', 'revision_required'],
-                'decline', 'fail' => ['declined', 'not_passed'],
+                'accept' => ['accepted', 'approved_published'],
+                'request_changes' => ['changes_requested', 'revision_required'],
+                'decline' => ['declined', 'revision_required'],
                 default => [null, null],
             },
         };
@@ -455,9 +387,6 @@ class SubmissionController extends Controller
         }
         if ($reviewer->isDepartmentAdmin()) {
             return 'dept_admin';
-        }
-        if ($project->examiner_id === $reviewer->id) {
-            return 'examiner';
         }
 
         return 'supervisor';
@@ -488,14 +417,15 @@ class SubmissionController extends Controller
     }
 
     /**
-     * Spec 6.6 final checklist, Phase 1 simplified set (per build brief):
+     * Final checklist for the Project Space (docs/PROJECT_SPACE.md):
      * abstract/description, a report (PDF file kind or rich-text body), and
-     * source (GitHub link or any uploaded project file). Slides and member
-     * contributions from the full spec are not enforced yet.
+     * source (GitHub link or an uploaded source_zip file). Proposal approval
+     * is enforced by the lifecycle itself: the final stage can only be
+     * submitted from in_progress / revision_required.
      *
      * @return string[] missing items
      */
-    private function finalChecklist(Project $project, Request $request): array
+    public function finalChecklist(Project $project, ?Request $request = null): array
     {
         $missing = [];
 
@@ -508,9 +438,9 @@ class SubmissionController extends Controller
             $missing[] = 'final report (upload a report_pdf file or provide the report body)';
         }
 
-        $hasAnyFile = $project->files()->exists() || $request->hasFile('project_files');
-        if (blank($project->github_link) && ! $hasAnyFile) {
-            $missing[] = 'source code (GitHub link or an uploaded source file)';
+        $hasSourceZip = $project->files()->where('kind', 'source_zip')->exists();
+        if (blank($project->github_link) && ! $hasSourceZip && ! ($request && $request->hasFile('project_files'))) {
+            $missing[] = 'source code (GitHub link or an uploaded source_zip file)';
         }
 
         return $missing;

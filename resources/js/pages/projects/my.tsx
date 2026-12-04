@@ -21,10 +21,6 @@ type SubmissionReview = {
     decision: string;
     comment?: string | null;
     createdAt?: string;
-    // Present only when the viewer may see rubric scores (staff, or the
-    // team after the final result is confirmed).
-    scores?: { criterion_key: string; score: number; comment?: string | null }[] | null;
-    weightedTotal?: number | null;
 };
 
 type LogbookEntry = {
@@ -33,14 +29,6 @@ type LogbookEntry = {
     body: string;
     link?: string | null;
     createdAt?: string;
-};
-
-type EvaluationView = {
-    resultConfirmed: boolean;
-    evaluationConflict: boolean;
-    rubricTemplate?: { criteria: { key: string; label: string; weight: number; max: number }[] };
-    reviews?: { id: number; reviewerName?: string; reviewer_role?: string; weightedTotal?: number | null }[];
-    defense?: { scheduledAt?: string; venue?: string | null; note?: string | null } | null;
 };
 
 /** Phase 2 logbook: append-only progress entries written by the team. */
@@ -133,10 +121,8 @@ const STATUS_LABELS: Record<string, string> = {
     in_progress: 'In progress',
     mid_review_submitted: 'Mid review submitted',
     final_submitted: 'Final submitted',
-    under_evaluation: 'Under evaluation',
     revision_required: 'Revision required',
     approved_published: 'Published',
-    not_passed: 'Not passed',
     archived: 'Archived',
 };
 
@@ -191,12 +177,6 @@ export default function MyProject() {
         enabled: !!project,
     });
 
-    const { data: evaluation } = useQuery<EvaluationView>({
-        queryKey: ['evaluation', project?.id],
-        queryFn: () => api.get(`/projects/${project!.id}/evaluation`).then((r) => r.data),
-        enabled: !!project,
-    });
-
     const [midSummary, setMidSummary] = useState('');
 
     const set = (field: string, value: string) => setForm((p) => ({ ...p, [field]: value }));
@@ -204,7 +184,6 @@ export default function MyProject() {
     const refresh = async () => {
         await queryClient.invalidateQueries({ queryKey: ['userProjects'] });
         await queryClient.invalidateQueries({ queryKey: ['submissions'] });
-        await queryClient.invalidateQueries({ queryKey: ['evaluation'] });
     };
 
     const errorMessage = (err: any, fallback: string) => {
@@ -437,39 +416,6 @@ return;
                             </div>
                         )}
 
-                        {evaluation && (evaluation.resultConfirmed || evaluation.defense || evaluation.evaluationConflict) && (
-                            <div className="space-y-2 rounded-xl border border-border bg-card p-5">
-                                <h2 className="text-base font-medium">{t('my.evaluation')}</h2>
-                                {evaluation.evaluationConflict && (
-                                    <p className="text-sm text-muted-foreground">
-                                        Your supervisor and examiner disagreed on the result. A department admin is resolving it.
-                                    </p>
-                                )}
-                                {evaluation.resultConfirmed && (
-                                    <div className="space-y-1 text-sm">
-                                        {(evaluation.reviews ?? []).map((r) => (
-                                            <p key={r.id} className="flex justify-between gap-4">
-                                                <span className="text-muted-foreground">
-                                                    {r.reviewerName ?? 'Reviewer'} ({(r.reviewer_role ?? '').replace(/_/g, ' ')})
-                                                </span>
-                                                <span className="font-medium">
-                                                    {r.weightedTotal != null ? `${r.weightedTotal} / 100` : 'No rubric scores'}
-                                                </span>
-                                            </p>
-                                        ))}
-                                        <p className="text-xs text-muted-foreground">Per-criterion marks are in the submission history below.</p>
-                                    </div>
-                                )}
-                                {evaluation.defense && (
-                                    <p className="text-sm text-muted-foreground">
-                                        Defense: {evaluation.defense.scheduledAt ? new Date(evaluation.defense.scheduledAt).toLocaleString() : ''}
-                                        {evaluation.defense.venue ? ` · ${evaluation.defense.venue}` : ''}
-                                        {evaluation.defense.note ? ` · ${evaluation.defense.note}` : ''}
-                                    </p>
-                                )}
-                            </div>
-                        )}
-
                         <div className="space-y-3">
                             <h2 className="text-base font-medium">{t('my.history')}</h2>
                             {(submissions ?? []).length === 0 && <p className="text-sm text-muted-foreground">{t('my.history_empty')}</p>}
@@ -492,25 +438,6 @@ return;
                                         <div key={r.id} className="mt-3 rounded-lg bg-muted px-3 py-2 text-sm">
                                             <span className="font-medium">{r.reviewerName ?? 'Reviewer'}</span> · {r.decision}
                                             {r.comment && <p className="mt-1 text-muted-foreground">{r.comment}</p>}
-                                            {r.scores && r.scores.length > 0 && (
-                                                <div className="mt-2 space-y-0.5 border-t border-border/60 pt-2 text-[13px]">
-                                                    {r.scores.map((sc) => (
-                                                        <p key={sc.criterion_key} className="flex justify-between gap-4">
-                                                            <span className="text-muted-foreground">
-                                                                {evaluation?.rubricTemplate?.criteria.find((c) => c.key === sc.criterion_key)?.label ??
-                                                                    sc.criterion_key.replace(/_/g, ' ')}
-                                                            </span>
-                                                            <span className="font-medium">{sc.score}</span>
-                                                        </p>
-                                                    ))}
-                                                    {r.weightedTotal != null && (
-                                                        <p className="flex justify-between gap-4 font-medium">
-                                                            <span>Weighted total</span>
-                                                            <span>{r.weightedTotal} / 100</span>
-                                                        </p>
-                                                    )}
-                                                </div>
-                                            )}
                                         </div>
                                     ))}
                                 </div>

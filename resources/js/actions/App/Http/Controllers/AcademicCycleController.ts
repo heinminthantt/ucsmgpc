@@ -1,7 +1,7 @@
 import { queryParams, type RouteQueryOptions, type RouteDefinition, type RouteFormDefinition, applyUrlDefaults } from './../../../../wayfinder'
 /**
 * @see \App\Http\Controllers\AcademicCycleController::index
-* @see app/Http/Controllers/AcademicCycleController.php:18
+* @see app/Http/Controllers/AcademicCycleController.php:17
 * @route '/api/admin/cycles'
 */
 const index7e917e2e569f99df8173fac931f76b96 = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -16,7 +16,7 @@ index7e917e2e569f99df8173fac931f76b96.definition = {
 
 /**
 * @see \App\Http\Controllers\AcademicCycleController::index
-* @see app/Http/Controllers/AcademicCycleController.php:18
+* @see app/Http/Controllers/AcademicCycleController.php:17
 * @route '/api/admin/cycles'
 */
 index7e917e2e569f99df8173fac931f76b96.url = (options?: RouteQueryOptions) => {
@@ -25,7 +25,7 @@ index7e917e2e569f99df8173fac931f76b96.url = (options?: RouteQueryOptions) => {
 
 /**
 * @see \App\Http\Controllers\AcademicCycleController::index
-* @see app/Http/Controllers/AcademicCycleController.php:18
+* @see app/Http/Controllers/AcademicCycleController.php:17
 * @route '/api/admin/cycles'
 */
 index7e917e2e569f99df8173fac931f76b96.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -35,7 +35,7 @@ index7e917e2e569f99df8173fac931f76b96.get = (options?: RouteQueryOptions): Route
 
 /**
 * @see \App\Http\Controllers\AcademicCycleController::index
-* @see app/Http/Controllers/AcademicCycleController.php:18
+* @see app/Http/Controllers/AcademicCycleController.php:17
 * @route '/api/admin/cycles'
 */
 index7e917e2e569f99df8173fac931f76b96.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
@@ -45,7 +45,7 @@ index7e917e2e569f99df8173fac931f76b96.head = (options?: RouteQueryOptions): Rout
 
 /**
 * @see \App\Http\Controllers\AcademicCycleController::index
-* @see app/Http/Controllers/AcademicCycleController.php:18
+* @see app/Http/Controllers/AcademicCycleController.php:17
 * @route '/api/admin/cycles'
 */
 const index7e917e2e569f99df8173fac931f76b96Form = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -55,7 +55,7 @@ const index7e917e2e569f99df8173fac931f76b96Form = (options?: RouteQueryOptions):
 
 /**
 * @see \App\Http\Controllers\AcademicCycleController::index
-* @see app/Http/Controllers/AcademicCycleController.php:18
+* @see app/Http/Controllers/AcademicCycleController.php:17
 * @route '/api/admin/cycles'
 */
 index7e917e2e569f99df8173fac931f76b96Form.get = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -65,7 +65,7 @@ index7e917e2e569f99df8173fac931f76b96Form.get = (options?: RouteQueryOptions): R
 
 /**
 * @see \App\Http\Controllers\AcademicCycleController::index
-* @see app/Http/Controllers/AcademicCycleController.php:18
+* @see app/Http/Controllers/AcademicCycleController.php:17
 * @route '/api/admin/cycles'
 */
 index7e917e2e569f99df8173fac931f76b96Form.head = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -81,7 +81,7 @@ index7e917e2e569f99df8173fac931f76b96Form.head = (options?: RouteQueryOptions): 
 index7e917e2e569f99df8173fac931f76b96.form = index7e917e2e569f99df8173fac931f76b96Form
 /**
 * @see \App\Http\Controllers\AcademicCycleController::index
-* @see app/Http/Controllers/AcademicCycleController.php:18
+* @see app/Http/Controllers/AcademicCycleController.php:17
 * @route '/api/department/cycles'
 */
 const index7e864d11c44d20e66adb33985cbbbdef = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -96,7 +96,7 @@ index7e864d11c44d20e66adb33985cbbbdef.definition = {
 
 /**
 * @see \App\Http\Controllers\AcademicCycleController::index
-* @see app/Http/Controllers/AcademicCycleController.php:18
+* @see app/Http/Controllers/AcademicCycleController.php:17
 * @route '/api/department/cycles'
 */
 index7e864d11c44d20e66adb33985cbbbdef.url = (options?: RouteQueryOptions) => {
@@ -105,7 +105,7 @@ index7e864d11c44d20e66adb33985cbbbdef.url = (options?: RouteQueryOptions) => {
 
 /**
 * @see \App\Http\Controllers\AcademicCycleController::index
-* @see app/Http/Controllers/AcademicCycleController.php:18
+* @see app/Http/Controllers/AcademicCycleController.php:17
 * @route '/api/department/cycles'
 */
 index7e864d11c44d20e66adb33985cbbbdef.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -115,7 +115,7 @@ index7e864d11c44d20e66adb33985cbbbdef.get = (options?: RouteQueryOptions): Route
 
 /**
 * @see \App\Http\Controllers\AcademicCycleController::index
-* @see app/Http/Controllers/AcademicCycleController.php:18
+* @see app/Http/Controllers/AcademicCycleController.php:17
 * @route '/api/department/cycles'
 */
 index7e864d11c44d20e66adb33985cbbbdef.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
@@ -125,7 +125,7 @@ index7e864d11c44d20e66adb33985cbbbdef.head = (options?: RouteQueryOptions): Rout
 
 /**
 * @see \App\Http\Controllers\AcademicCycleController::index
-* @see app/Http/Controllers/AcademicCycleController.php:18
+* @see app/Http/Controllers/AcademicCycleController.php:17
 * @route '/api/department/cycles'
 */
 const index7e864d11c44d20e66adb33985cbbbdefForm = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -135,7 +135,7 @@ const index7e864d11c44d20e66adb33985cbbbdefForm = (options?: RouteQueryOptions):
 
 /**
 * @see \App\Http\Controllers\AcademicCycleController::index
-* @see app/Http/Controllers/AcademicCycleController.php:18
+* @see app/Http/Controllers/AcademicCycleController.php:17
 * @route '/api/department/cycles'
 */
 index7e864d11c44d20e66adb33985cbbbdefForm.get = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -145,7 +145,7 @@ index7e864d11c44d20e66adb33985cbbbdefForm.get = (options?: RouteQueryOptions): R
 
 /**
 * @see \App\Http\Controllers\AcademicCycleController::index
-* @see app/Http/Controllers/AcademicCycleController.php:18
+* @see app/Http/Controllers/AcademicCycleController.php:17
 * @route '/api/department/cycles'
 */
 index7e864d11c44d20e66adb33985cbbbdefForm.head = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -172,7 +172,7 @@ export const index = {
 
 /**
 * @see \App\Http\Controllers\AcademicCycleController::store
-* @see app/Http/Controllers/AcademicCycleController.php:49
+* @see app/Http/Controllers/AcademicCycleController.php:48
 * @route '/api/admin/cycles'
 */
 const store7e917e2e569f99df8173fac931f76b96 = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
@@ -187,7 +187,7 @@ store7e917e2e569f99df8173fac931f76b96.definition = {
 
 /**
 * @see \App\Http\Controllers\AcademicCycleController::store
-* @see app/Http/Controllers/AcademicCycleController.php:49
+* @see app/Http/Controllers/AcademicCycleController.php:48
 * @route '/api/admin/cycles'
 */
 store7e917e2e569f99df8173fac931f76b96.url = (options?: RouteQueryOptions) => {
@@ -196,7 +196,7 @@ store7e917e2e569f99df8173fac931f76b96.url = (options?: RouteQueryOptions) => {
 
 /**
 * @see \App\Http\Controllers\AcademicCycleController::store
-* @see app/Http/Controllers/AcademicCycleController.php:49
+* @see app/Http/Controllers/AcademicCycleController.php:48
 * @route '/api/admin/cycles'
 */
 store7e917e2e569f99df8173fac931f76b96.post = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
@@ -206,7 +206,7 @@ store7e917e2e569f99df8173fac931f76b96.post = (options?: RouteQueryOptions): Rout
 
 /**
 * @see \App\Http\Controllers\AcademicCycleController::store
-* @see app/Http/Controllers/AcademicCycleController.php:49
+* @see app/Http/Controllers/AcademicCycleController.php:48
 * @route '/api/admin/cycles'
 */
 const store7e917e2e569f99df8173fac931f76b96Form = (options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
@@ -216,7 +216,7 @@ const store7e917e2e569f99df8173fac931f76b96Form = (options?: RouteQueryOptions):
 
 /**
 * @see \App\Http\Controllers\AcademicCycleController::store
-* @see app/Http/Controllers/AcademicCycleController.php:49
+* @see app/Http/Controllers/AcademicCycleController.php:48
 * @route '/api/admin/cycles'
 */
 store7e917e2e569f99df8173fac931f76b96Form.post = (options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
@@ -227,7 +227,7 @@ store7e917e2e569f99df8173fac931f76b96Form.post = (options?: RouteQueryOptions): 
 store7e917e2e569f99df8173fac931f76b96.form = store7e917e2e569f99df8173fac931f76b96Form
 /**
 * @see \App\Http\Controllers\AcademicCycleController::store
-* @see app/Http/Controllers/AcademicCycleController.php:49
+* @see app/Http/Controllers/AcademicCycleController.php:48
 * @route '/api/department/cycles'
 */
 const store7e864d11c44d20e66adb33985cbbbdef = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
@@ -242,7 +242,7 @@ store7e864d11c44d20e66adb33985cbbbdef.definition = {
 
 /**
 * @see \App\Http\Controllers\AcademicCycleController::store
-* @see app/Http/Controllers/AcademicCycleController.php:49
+* @see app/Http/Controllers/AcademicCycleController.php:48
 * @route '/api/department/cycles'
 */
 store7e864d11c44d20e66adb33985cbbbdef.url = (options?: RouteQueryOptions) => {
@@ -251,7 +251,7 @@ store7e864d11c44d20e66adb33985cbbbdef.url = (options?: RouteQueryOptions) => {
 
 /**
 * @see \App\Http\Controllers\AcademicCycleController::store
-* @see app/Http/Controllers/AcademicCycleController.php:49
+* @see app/Http/Controllers/AcademicCycleController.php:48
 * @route '/api/department/cycles'
 */
 store7e864d11c44d20e66adb33985cbbbdef.post = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
@@ -261,7 +261,7 @@ store7e864d11c44d20e66adb33985cbbbdef.post = (options?: RouteQueryOptions): Rout
 
 /**
 * @see \App\Http\Controllers\AcademicCycleController::store
-* @see app/Http/Controllers/AcademicCycleController.php:49
+* @see app/Http/Controllers/AcademicCycleController.php:48
 * @route '/api/department/cycles'
 */
 const store7e864d11c44d20e66adb33985cbbbdefForm = (options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
@@ -271,7 +271,7 @@ const store7e864d11c44d20e66adb33985cbbbdefForm = (options?: RouteQueryOptions):
 
 /**
 * @see \App\Http\Controllers\AcademicCycleController::store
-* @see app/Http/Controllers/AcademicCycleController.php:49
+* @see app/Http/Controllers/AcademicCycleController.php:48
 * @route '/api/department/cycles'
 */
 store7e864d11c44d20e66adb33985cbbbdefForm.post = (options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
@@ -293,7 +293,7 @@ export const store = {
 
 /**
 * @see \App\Http\Controllers\AcademicCycleController::show
-* @see app/Http/Controllers/AcademicCycleController.php:68
+* @see app/Http/Controllers/AcademicCycleController.php:60
 * @route '/api/admin/cycles/{cycle}'
 */
 const showfda8f6e63f7bee6c4f3fc238dc4ad931 = (args: { cycle: string | number | { id: string | number } } | [cycle: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -308,7 +308,7 @@ showfda8f6e63f7bee6c4f3fc238dc4ad931.definition = {
 
 /**
 * @see \App\Http\Controllers\AcademicCycleController::show
-* @see app/Http/Controllers/AcademicCycleController.php:68
+* @see app/Http/Controllers/AcademicCycleController.php:60
 * @route '/api/admin/cycles/{cycle}'
 */
 showfda8f6e63f7bee6c4f3fc238dc4ad931.url = (args: { cycle: string | number | { id: string | number } } | [cycle: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions) => {
@@ -341,7 +341,7 @@ showfda8f6e63f7bee6c4f3fc238dc4ad931.url = (args: { cycle: string | number | { i
 
 /**
 * @see \App\Http\Controllers\AcademicCycleController::show
-* @see app/Http/Controllers/AcademicCycleController.php:68
+* @see app/Http/Controllers/AcademicCycleController.php:60
 * @route '/api/admin/cycles/{cycle}'
 */
 showfda8f6e63f7bee6c4f3fc238dc4ad931.get = (args: { cycle: string | number | { id: string | number } } | [cycle: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -351,7 +351,7 @@ showfda8f6e63f7bee6c4f3fc238dc4ad931.get = (args: { cycle: string | number | { i
 
 /**
 * @see \App\Http\Controllers\AcademicCycleController::show
-* @see app/Http/Controllers/AcademicCycleController.php:68
+* @see app/Http/Controllers/AcademicCycleController.php:60
 * @route '/api/admin/cycles/{cycle}'
 */
 showfda8f6e63f7bee6c4f3fc238dc4ad931.head = (args: { cycle: string | number | { id: string | number } } | [cycle: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteDefinition<'head'> => ({
@@ -361,7 +361,7 @@ showfda8f6e63f7bee6c4f3fc238dc4ad931.head = (args: { cycle: string | number | { 
 
 /**
 * @see \App\Http\Controllers\AcademicCycleController::show
-* @see app/Http/Controllers/AcademicCycleController.php:68
+* @see app/Http/Controllers/AcademicCycleController.php:60
 * @route '/api/admin/cycles/{cycle}'
 */
 const showfda8f6e63f7bee6c4f3fc238dc4ad931Form = (args: { cycle: string | number | { id: string | number } } | [cycle: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -371,7 +371,7 @@ const showfda8f6e63f7bee6c4f3fc238dc4ad931Form = (args: { cycle: string | number
 
 /**
 * @see \App\Http\Controllers\AcademicCycleController::show
-* @see app/Http/Controllers/AcademicCycleController.php:68
+* @see app/Http/Controllers/AcademicCycleController.php:60
 * @route '/api/admin/cycles/{cycle}'
 */
 showfda8f6e63f7bee6c4f3fc238dc4ad931Form.get = (args: { cycle: string | number | { id: string | number } } | [cycle: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -381,7 +381,7 @@ showfda8f6e63f7bee6c4f3fc238dc4ad931Form.get = (args: { cycle: string | number |
 
 /**
 * @see \App\Http\Controllers\AcademicCycleController::show
-* @see app/Http/Controllers/AcademicCycleController.php:68
+* @see app/Http/Controllers/AcademicCycleController.php:60
 * @route '/api/admin/cycles/{cycle}'
 */
 showfda8f6e63f7bee6c4f3fc238dc4ad931Form.head = (args: { cycle: string | number | { id: string | number } } | [cycle: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -397,7 +397,7 @@ showfda8f6e63f7bee6c4f3fc238dc4ad931Form.head = (args: { cycle: string | number 
 showfda8f6e63f7bee6c4f3fc238dc4ad931.form = showfda8f6e63f7bee6c4f3fc238dc4ad931Form
 /**
 * @see \App\Http\Controllers\AcademicCycleController::show
-* @see app/Http/Controllers/AcademicCycleController.php:68
+* @see app/Http/Controllers/AcademicCycleController.php:60
 * @route '/api/department/cycles/{cycle}'
 */
 const show4e680a448eac765133afcb82168e0abe = (args: { cycle: string | number | { id: string | number } } | [cycle: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -412,7 +412,7 @@ show4e680a448eac765133afcb82168e0abe.definition = {
 
 /**
 * @see \App\Http\Controllers\AcademicCycleController::show
-* @see app/Http/Controllers/AcademicCycleController.php:68
+* @see app/Http/Controllers/AcademicCycleController.php:60
 * @route '/api/department/cycles/{cycle}'
 */
 show4e680a448eac765133afcb82168e0abe.url = (args: { cycle: string | number | { id: string | number } } | [cycle: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions) => {
@@ -445,7 +445,7 @@ show4e680a448eac765133afcb82168e0abe.url = (args: { cycle: string | number | { i
 
 /**
 * @see \App\Http\Controllers\AcademicCycleController::show
-* @see app/Http/Controllers/AcademicCycleController.php:68
+* @see app/Http/Controllers/AcademicCycleController.php:60
 * @route '/api/department/cycles/{cycle}'
 */
 show4e680a448eac765133afcb82168e0abe.get = (args: { cycle: string | number | { id: string | number } } | [cycle: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -455,7 +455,7 @@ show4e680a448eac765133afcb82168e0abe.get = (args: { cycle: string | number | { i
 
 /**
 * @see \App\Http\Controllers\AcademicCycleController::show
-* @see app/Http/Controllers/AcademicCycleController.php:68
+* @see app/Http/Controllers/AcademicCycleController.php:60
 * @route '/api/department/cycles/{cycle}'
 */
 show4e680a448eac765133afcb82168e0abe.head = (args: { cycle: string | number | { id: string | number } } | [cycle: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteDefinition<'head'> => ({
@@ -465,7 +465,7 @@ show4e680a448eac765133afcb82168e0abe.head = (args: { cycle: string | number | { 
 
 /**
 * @see \App\Http\Controllers\AcademicCycleController::show
-* @see app/Http/Controllers/AcademicCycleController.php:68
+* @see app/Http/Controllers/AcademicCycleController.php:60
 * @route '/api/department/cycles/{cycle}'
 */
 const show4e680a448eac765133afcb82168e0abeForm = (args: { cycle: string | number | { id: string | number } } | [cycle: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -475,7 +475,7 @@ const show4e680a448eac765133afcb82168e0abeForm = (args: { cycle: string | number
 
 /**
 * @see \App\Http\Controllers\AcademicCycleController::show
-* @see app/Http/Controllers/AcademicCycleController.php:68
+* @see app/Http/Controllers/AcademicCycleController.php:60
 * @route '/api/department/cycles/{cycle}'
 */
 show4e680a448eac765133afcb82168e0abeForm.get = (args: { cycle: string | number | { id: string | number } } | [cycle: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -485,7 +485,7 @@ show4e680a448eac765133afcb82168e0abeForm.get = (args: { cycle: string | number |
 
 /**
 * @see \App\Http\Controllers\AcademicCycleController::show
-* @see app/Http/Controllers/AcademicCycleController.php:68
+* @see app/Http/Controllers/AcademicCycleController.php:60
 * @route '/api/department/cycles/{cycle}'
 */
 show4e680a448eac765133afcb82168e0abeForm.head = (args: { cycle: string | number | { id: string | number } } | [cycle: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -512,7 +512,7 @@ export const show = {
 
 /**
 * @see \App\Http\Controllers\AcademicCycleController::update
-* @see app/Http/Controllers/AcademicCycleController.php:73
+* @see app/Http/Controllers/AcademicCycleController.php:65
 * @route '/api/admin/cycles/{cycle}'
 */
 const updatefda8f6e63f7bee6c4f3fc238dc4ad931 = (args: { cycle: string | number | { id: string | number } } | [cycle: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteDefinition<'put'> => ({
@@ -527,7 +527,7 @@ updatefda8f6e63f7bee6c4f3fc238dc4ad931.definition = {
 
 /**
 * @see \App\Http\Controllers\AcademicCycleController::update
-* @see app/Http/Controllers/AcademicCycleController.php:73
+* @see app/Http/Controllers/AcademicCycleController.php:65
 * @route '/api/admin/cycles/{cycle}'
 */
 updatefda8f6e63f7bee6c4f3fc238dc4ad931.url = (args: { cycle: string | number | { id: string | number } } | [cycle: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions) => {
@@ -560,7 +560,7 @@ updatefda8f6e63f7bee6c4f3fc238dc4ad931.url = (args: { cycle: string | number | {
 
 /**
 * @see \App\Http\Controllers\AcademicCycleController::update
-* @see app/Http/Controllers/AcademicCycleController.php:73
+* @see app/Http/Controllers/AcademicCycleController.php:65
 * @route '/api/admin/cycles/{cycle}'
 */
 updatefda8f6e63f7bee6c4f3fc238dc4ad931.put = (args: { cycle: string | number | { id: string | number } } | [cycle: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteDefinition<'put'> => ({
@@ -570,7 +570,7 @@ updatefda8f6e63f7bee6c4f3fc238dc4ad931.put = (args: { cycle: string | number | {
 
 /**
 * @see \App\Http\Controllers\AcademicCycleController::update
-* @see app/Http/Controllers/AcademicCycleController.php:73
+* @see app/Http/Controllers/AcademicCycleController.php:65
 * @route '/api/admin/cycles/{cycle}'
 */
 const updatefda8f6e63f7bee6c4f3fc238dc4ad931Form = (args: { cycle: string | number | { id: string | number } } | [cycle: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
@@ -585,7 +585,7 @@ const updatefda8f6e63f7bee6c4f3fc238dc4ad931Form = (args: { cycle: string | numb
 
 /**
 * @see \App\Http\Controllers\AcademicCycleController::update
-* @see app/Http/Controllers/AcademicCycleController.php:73
+* @see app/Http/Controllers/AcademicCycleController.php:65
 * @route '/api/admin/cycles/{cycle}'
 */
 updatefda8f6e63f7bee6c4f3fc238dc4ad931Form.put = (args: { cycle: string | number | { id: string | number } } | [cycle: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
@@ -601,7 +601,7 @@ updatefda8f6e63f7bee6c4f3fc238dc4ad931Form.put = (args: { cycle: string | number
 updatefda8f6e63f7bee6c4f3fc238dc4ad931.form = updatefda8f6e63f7bee6c4f3fc238dc4ad931Form
 /**
 * @see \App\Http\Controllers\AcademicCycleController::update
-* @see app/Http/Controllers/AcademicCycleController.php:73
+* @see app/Http/Controllers/AcademicCycleController.php:65
 * @route '/api/department/cycles/{cycle}'
 */
 const update4e680a448eac765133afcb82168e0abe = (args: { cycle: string | number | { id: string | number } } | [cycle: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteDefinition<'put'> => ({
@@ -616,7 +616,7 @@ update4e680a448eac765133afcb82168e0abe.definition = {
 
 /**
 * @see \App\Http\Controllers\AcademicCycleController::update
-* @see app/Http/Controllers/AcademicCycleController.php:73
+* @see app/Http/Controllers/AcademicCycleController.php:65
 * @route '/api/department/cycles/{cycle}'
 */
 update4e680a448eac765133afcb82168e0abe.url = (args: { cycle: string | number | { id: string | number } } | [cycle: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions) => {
@@ -649,7 +649,7 @@ update4e680a448eac765133afcb82168e0abe.url = (args: { cycle: string | number | {
 
 /**
 * @see \App\Http\Controllers\AcademicCycleController::update
-* @see app/Http/Controllers/AcademicCycleController.php:73
+* @see app/Http/Controllers/AcademicCycleController.php:65
 * @route '/api/department/cycles/{cycle}'
 */
 update4e680a448eac765133afcb82168e0abe.put = (args: { cycle: string | number | { id: string | number } } | [cycle: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteDefinition<'put'> => ({
@@ -659,7 +659,7 @@ update4e680a448eac765133afcb82168e0abe.put = (args: { cycle: string | number | {
 
 /**
 * @see \App\Http\Controllers\AcademicCycleController::update
-* @see app/Http/Controllers/AcademicCycleController.php:73
+* @see app/Http/Controllers/AcademicCycleController.php:65
 * @route '/api/department/cycles/{cycle}'
 */
 const update4e680a448eac765133afcb82168e0abeForm = (args: { cycle: string | number | { id: string | number } } | [cycle: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
@@ -674,7 +674,7 @@ const update4e680a448eac765133afcb82168e0abeForm = (args: { cycle: string | numb
 
 /**
 * @see \App\Http\Controllers\AcademicCycleController::update
-* @see app/Http/Controllers/AcademicCycleController.php:73
+* @see app/Http/Controllers/AcademicCycleController.php:65
 * @route '/api/department/cycles/{cycle}'
 */
 update4e680a448eac765133afcb82168e0abeForm.put = (args: { cycle: string | number | { id: string | number } } | [cycle: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
@@ -701,7 +701,7 @@ export const update = {
 
 /**
 * @see \App\Http\Controllers\AcademicCycleController::close
-* @see app/Http/Controllers/AcademicCycleController.php:98
+* @see app/Http/Controllers/AcademicCycleController.php:90
 * @route '/api/admin/cycles/{cycle}/close'
 */
 const close5fe1a5eb7c0a22e5a280e27334fd4444 = (args: { cycle: string | number | { id: string | number } } | [cycle: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteDefinition<'post'> => ({
@@ -716,7 +716,7 @@ close5fe1a5eb7c0a22e5a280e27334fd4444.definition = {
 
 /**
 * @see \App\Http\Controllers\AcademicCycleController::close
-* @see app/Http/Controllers/AcademicCycleController.php:98
+* @see app/Http/Controllers/AcademicCycleController.php:90
 * @route '/api/admin/cycles/{cycle}/close'
 */
 close5fe1a5eb7c0a22e5a280e27334fd4444.url = (args: { cycle: string | number | { id: string | number } } | [cycle: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions) => {
@@ -749,7 +749,7 @@ close5fe1a5eb7c0a22e5a280e27334fd4444.url = (args: { cycle: string | number | { 
 
 /**
 * @see \App\Http\Controllers\AcademicCycleController::close
-* @see app/Http/Controllers/AcademicCycleController.php:98
+* @see app/Http/Controllers/AcademicCycleController.php:90
 * @route '/api/admin/cycles/{cycle}/close'
 */
 close5fe1a5eb7c0a22e5a280e27334fd4444.post = (args: { cycle: string | number | { id: string | number } } | [cycle: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteDefinition<'post'> => ({
@@ -759,7 +759,7 @@ close5fe1a5eb7c0a22e5a280e27334fd4444.post = (args: { cycle: string | number | {
 
 /**
 * @see \App\Http\Controllers\AcademicCycleController::close
-* @see app/Http/Controllers/AcademicCycleController.php:98
+* @see app/Http/Controllers/AcademicCycleController.php:90
 * @route '/api/admin/cycles/{cycle}/close'
 */
 const close5fe1a5eb7c0a22e5a280e27334fd4444Form = (args: { cycle: string | number | { id: string | number } } | [cycle: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
@@ -769,7 +769,7 @@ const close5fe1a5eb7c0a22e5a280e27334fd4444Form = (args: { cycle: string | numbe
 
 /**
 * @see \App\Http\Controllers\AcademicCycleController::close
-* @see app/Http/Controllers/AcademicCycleController.php:98
+* @see app/Http/Controllers/AcademicCycleController.php:90
 * @route '/api/admin/cycles/{cycle}/close'
 */
 close5fe1a5eb7c0a22e5a280e27334fd4444Form.post = (args: { cycle: string | number | { id: string | number } } | [cycle: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
@@ -780,7 +780,7 @@ close5fe1a5eb7c0a22e5a280e27334fd4444Form.post = (args: { cycle: string | number
 close5fe1a5eb7c0a22e5a280e27334fd4444.form = close5fe1a5eb7c0a22e5a280e27334fd4444Form
 /**
 * @see \App\Http\Controllers\AcademicCycleController::close
-* @see app/Http/Controllers/AcademicCycleController.php:98
+* @see app/Http/Controllers/AcademicCycleController.php:90
 * @route '/api/department/cycles/{cycle}/close'
 */
 const close6c08e986868eb12a09d77a03ff5b8fca = (args: { cycle: string | number | { id: string | number } } | [cycle: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteDefinition<'post'> => ({
@@ -795,7 +795,7 @@ close6c08e986868eb12a09d77a03ff5b8fca.definition = {
 
 /**
 * @see \App\Http\Controllers\AcademicCycleController::close
-* @see app/Http/Controllers/AcademicCycleController.php:98
+* @see app/Http/Controllers/AcademicCycleController.php:90
 * @route '/api/department/cycles/{cycle}/close'
 */
 close6c08e986868eb12a09d77a03ff5b8fca.url = (args: { cycle: string | number | { id: string | number } } | [cycle: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions) => {
@@ -828,7 +828,7 @@ close6c08e986868eb12a09d77a03ff5b8fca.url = (args: { cycle: string | number | { 
 
 /**
 * @see \App\Http\Controllers\AcademicCycleController::close
-* @see app/Http/Controllers/AcademicCycleController.php:98
+* @see app/Http/Controllers/AcademicCycleController.php:90
 * @route '/api/department/cycles/{cycle}/close'
 */
 close6c08e986868eb12a09d77a03ff5b8fca.post = (args: { cycle: string | number | { id: string | number } } | [cycle: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteDefinition<'post'> => ({
@@ -838,7 +838,7 @@ close6c08e986868eb12a09d77a03ff5b8fca.post = (args: { cycle: string | number | {
 
 /**
 * @see \App\Http\Controllers\AcademicCycleController::close
-* @see app/Http/Controllers/AcademicCycleController.php:98
+* @see app/Http/Controllers/AcademicCycleController.php:90
 * @route '/api/department/cycles/{cycle}/close'
 */
 const close6c08e986868eb12a09d77a03ff5b8fcaForm = (args: { cycle: string | number | { id: string | number } } | [cycle: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
@@ -848,7 +848,7 @@ const close6c08e986868eb12a09d77a03ff5b8fcaForm = (args: { cycle: string | numbe
 
 /**
 * @see \App\Http\Controllers\AcademicCycleController::close
-* @see app/Http/Controllers/AcademicCycleController.php:98
+* @see app/Http/Controllers/AcademicCycleController.php:90
 * @route '/api/department/cycles/{cycle}/close'
 */
 close6c08e986868eb12a09d77a03ff5b8fcaForm.post = (args: { cycle: string | number | { id: string | number } } | [cycle: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
@@ -870,7 +870,7 @@ export const close = {
 
 /**
 * @see \App\Http\Controllers\AcademicCycleController::openCycles
-* @see app/Http/Controllers/AcademicCycleController.php:36
+* @see app/Http/Controllers/AcademicCycleController.php:35
 * @route '/api/cycles/open'
 */
 export const openCycles = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -885,7 +885,7 @@ openCycles.definition = {
 
 /**
 * @see \App\Http\Controllers\AcademicCycleController::openCycles
-* @see app/Http/Controllers/AcademicCycleController.php:36
+* @see app/Http/Controllers/AcademicCycleController.php:35
 * @route '/api/cycles/open'
 */
 openCycles.url = (options?: RouteQueryOptions) => {
@@ -894,7 +894,7 @@ openCycles.url = (options?: RouteQueryOptions) => {
 
 /**
 * @see \App\Http\Controllers\AcademicCycleController::openCycles
-* @see app/Http/Controllers/AcademicCycleController.php:36
+* @see app/Http/Controllers/AcademicCycleController.php:35
 * @route '/api/cycles/open'
 */
 openCycles.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -904,7 +904,7 @@ openCycles.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
 
 /**
 * @see \App\Http\Controllers\AcademicCycleController::openCycles
-* @see app/Http/Controllers/AcademicCycleController.php:36
+* @see app/Http/Controllers/AcademicCycleController.php:35
 * @route '/api/cycles/open'
 */
 openCycles.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
@@ -914,7 +914,7 @@ openCycles.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
 
 /**
 * @see \App\Http\Controllers\AcademicCycleController::openCycles
-* @see app/Http/Controllers/AcademicCycleController.php:36
+* @see app/Http/Controllers/AcademicCycleController.php:35
 * @route '/api/cycles/open'
 */
 const openCyclesForm = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -924,7 +924,7 @@ const openCyclesForm = (options?: RouteQueryOptions): RouteFormDefinition<'get'>
 
 /**
 * @see \App\Http\Controllers\AcademicCycleController::openCycles
-* @see app/Http/Controllers/AcademicCycleController.php:36
+* @see app/Http/Controllers/AcademicCycleController.php:35
 * @route '/api/cycles/open'
 */
 openCyclesForm.get = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -934,7 +934,7 @@ openCyclesForm.get = (options?: RouteQueryOptions): RouteFormDefinition<'get'> =
 
 /**
 * @see \App\Http\Controllers\AcademicCycleController::openCycles
-* @see app/Http/Controllers/AcademicCycleController.php:36
+* @see app/Http/Controllers/AcademicCycleController.php:35
 * @route '/api/cycles/open'
 */
 openCyclesForm.head = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -951,7 +951,7 @@ openCycles.form = openCyclesForm
 
 /**
 * @see \App\Http\Controllers\AcademicCycleController::exportMethod
-* @see app/Http/Controllers/AcademicCycleController.php:301
+* @see app/Http/Controllers/AcademicCycleController.php:267
 * @route '/api/cycles/{cycle}/export'
 */
 export const exportMethod = (args: { cycle: string | number | { id: string | number } } | [cycle: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -966,7 +966,7 @@ exportMethod.definition = {
 
 /**
 * @see \App\Http\Controllers\AcademicCycleController::exportMethod
-* @see app/Http/Controllers/AcademicCycleController.php:301
+* @see app/Http/Controllers/AcademicCycleController.php:267
 * @route '/api/cycles/{cycle}/export'
 */
 exportMethod.url = (args: { cycle: string | number | { id: string | number } } | [cycle: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions) => {
@@ -999,7 +999,7 @@ exportMethod.url = (args: { cycle: string | number | { id: string | number } } |
 
 /**
 * @see \App\Http\Controllers\AcademicCycleController::exportMethod
-* @see app/Http/Controllers/AcademicCycleController.php:301
+* @see app/Http/Controllers/AcademicCycleController.php:267
 * @route '/api/cycles/{cycle}/export'
 */
 exportMethod.get = (args: { cycle: string | number | { id: string | number } } | [cycle: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -1009,7 +1009,7 @@ exportMethod.get = (args: { cycle: string | number | { id: string | number } } |
 
 /**
 * @see \App\Http\Controllers\AcademicCycleController::exportMethod
-* @see app/Http/Controllers/AcademicCycleController.php:301
+* @see app/Http/Controllers/AcademicCycleController.php:267
 * @route '/api/cycles/{cycle}/export'
 */
 exportMethod.head = (args: { cycle: string | number | { id: string | number } } | [cycle: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteDefinition<'head'> => ({
@@ -1019,7 +1019,7 @@ exportMethod.head = (args: { cycle: string | number | { id: string | number } } 
 
 /**
 * @see \App\Http\Controllers\AcademicCycleController::exportMethod
-* @see app/Http/Controllers/AcademicCycleController.php:301
+* @see app/Http/Controllers/AcademicCycleController.php:267
 * @route '/api/cycles/{cycle}/export'
 */
 const exportMethodForm = (args: { cycle: string | number | { id: string | number } } | [cycle: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -1029,7 +1029,7 @@ const exportMethodForm = (args: { cycle: string | number | { id: string | number
 
 /**
 * @see \App\Http\Controllers\AcademicCycleController::exportMethod
-* @see app/Http/Controllers/AcademicCycleController.php:301
+* @see app/Http/Controllers/AcademicCycleController.php:267
 * @route '/api/cycles/{cycle}/export'
 */
 exportMethodForm.get = (args: { cycle: string | number | { id: string | number } } | [cycle: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -1039,7 +1039,7 @@ exportMethodForm.get = (args: { cycle: string | number | { id: string | number }
 
 /**
 * @see \App\Http\Controllers\AcademicCycleController::exportMethod
-* @see app/Http/Controllers/AcademicCycleController.php:301
+* @see app/Http/Controllers/AcademicCycleController.php:267
 * @route '/api/cycles/{cycle}/export'
 */
 exportMethodForm.head = (args: { cycle: string | number | { id: string | number } } | [cycle: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -1056,7 +1056,7 @@ exportMethod.form = exportMethodForm
 
 /**
 * @see \App\Http\Controllers\AcademicCycleController::board
-* @see app/Http/Controllers/AcademicCycleController.php:121
+* @see app/Http/Controllers/AcademicCycleController.php:113
 * @route '/api/department/board'
 */
 export const board = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -1071,7 +1071,7 @@ board.definition = {
 
 /**
 * @see \App\Http\Controllers\AcademicCycleController::board
-* @see app/Http/Controllers/AcademicCycleController.php:121
+* @see app/Http/Controllers/AcademicCycleController.php:113
 * @route '/api/department/board'
 */
 board.url = (options?: RouteQueryOptions) => {
@@ -1080,7 +1080,7 @@ board.url = (options?: RouteQueryOptions) => {
 
 /**
 * @see \App\Http\Controllers\AcademicCycleController::board
-* @see app/Http/Controllers/AcademicCycleController.php:121
+* @see app/Http/Controllers/AcademicCycleController.php:113
 * @route '/api/department/board'
 */
 board.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -1090,7 +1090,7 @@ board.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
 
 /**
 * @see \App\Http\Controllers\AcademicCycleController::board
-* @see app/Http/Controllers/AcademicCycleController.php:121
+* @see app/Http/Controllers/AcademicCycleController.php:113
 * @route '/api/department/board'
 */
 board.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
@@ -1100,7 +1100,7 @@ board.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
 
 /**
 * @see \App\Http\Controllers\AcademicCycleController::board
-* @see app/Http/Controllers/AcademicCycleController.php:121
+* @see app/Http/Controllers/AcademicCycleController.php:113
 * @route '/api/department/board'
 */
 const boardForm = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -1110,7 +1110,7 @@ const boardForm = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => (
 
 /**
 * @see \App\Http\Controllers\AcademicCycleController::board
-* @see app/Http/Controllers/AcademicCycleController.php:121
+* @see app/Http/Controllers/AcademicCycleController.php:113
 * @route '/api/department/board'
 */
 boardForm.get = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -1120,7 +1120,7 @@ boardForm.get = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
 
 /**
 * @see \App\Http\Controllers\AcademicCycleController::board
-* @see app/Http/Controllers/AcademicCycleController.php:121
+* @see app/Http/Controllers/AcademicCycleController.php:113
 * @route '/api/department/board'
 */
 boardForm.head = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -1137,7 +1137,7 @@ board.form = boardForm
 
 /**
 * @see \App\Http\Controllers\AcademicCycleController::analytics
-* @see app/Http/Controllers/AcademicCycleController.php:191
+* @see app/Http/Controllers/AcademicCycleController.php:181
 * @route '/api/department/analytics'
 */
 export const analytics = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -1152,7 +1152,7 @@ analytics.definition = {
 
 /**
 * @see \App\Http\Controllers\AcademicCycleController::analytics
-* @see app/Http/Controllers/AcademicCycleController.php:191
+* @see app/Http/Controllers/AcademicCycleController.php:181
 * @route '/api/department/analytics'
 */
 analytics.url = (options?: RouteQueryOptions) => {
@@ -1161,7 +1161,7 @@ analytics.url = (options?: RouteQueryOptions) => {
 
 /**
 * @see \App\Http\Controllers\AcademicCycleController::analytics
-* @see app/Http/Controllers/AcademicCycleController.php:191
+* @see app/Http/Controllers/AcademicCycleController.php:181
 * @route '/api/department/analytics'
 */
 analytics.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -1171,7 +1171,7 @@ analytics.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
 
 /**
 * @see \App\Http\Controllers\AcademicCycleController::analytics
-* @see app/Http/Controllers/AcademicCycleController.php:191
+* @see app/Http/Controllers/AcademicCycleController.php:181
 * @route '/api/department/analytics'
 */
 analytics.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
@@ -1181,7 +1181,7 @@ analytics.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
 
 /**
 * @see \App\Http\Controllers\AcademicCycleController::analytics
-* @see app/Http/Controllers/AcademicCycleController.php:191
+* @see app/Http/Controllers/AcademicCycleController.php:181
 * @route '/api/department/analytics'
 */
 const analyticsForm = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -1191,7 +1191,7 @@ const analyticsForm = (options?: RouteQueryOptions): RouteFormDefinition<'get'> 
 
 /**
 * @see \App\Http\Controllers\AcademicCycleController::analytics
-* @see app/Http/Controllers/AcademicCycleController.php:191
+* @see app/Http/Controllers/AcademicCycleController.php:181
 * @route '/api/department/analytics'
 */
 analyticsForm.get = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -1201,7 +1201,7 @@ analyticsForm.get = (options?: RouteQueryOptions): RouteFormDefinition<'get'> =>
 
 /**
 * @see \App\Http\Controllers\AcademicCycleController::analytics
-* @see app/Http/Controllers/AcademicCycleController.php:191
+* @see app/Http/Controllers/AcademicCycleController.php:181
 * @route '/api/department/analytics'
 */
 analyticsForm.head = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({

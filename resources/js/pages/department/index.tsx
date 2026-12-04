@@ -21,24 +21,13 @@ type Cycle = {
     supervisor_capacity: number;
     proposal_deadline: string;
     final_deadline: string;
-    rubric_template_id?: number | null;
     status: string;
-};
-
-type RubricTemplate = {
-    id: number;
-    name: string;
-    passThreshold: number;
-    criteria: { key: string; label: string; weight: number; max: number }[];
 };
 
 type Analytics = {
     cycleLabel?: string | null;
     totalProjects: number;
     byStatus: Record<string, number>;
-    passRate?: number | null;
-    evaluatedProjects: number;
-    averageRubricTotal?: number | null;
     averageDaysProposalToPublished?: number | null;
     supervisorLoad: { supervisorId: number; supervisorName?: string | null; projects: number }[];
     topTags: { tag: string; projects: number }[];
@@ -51,8 +40,6 @@ type BoardProject = {
     stage: string;
     teamLeaderName?: string | null;
     supervisorName?: string | null;
-    examinerName?: string | null;
-    evaluationConflict?: boolean;
     waitingDays?: number | null;
     waitingOver7Days?: boolean;
 };
@@ -121,7 +108,6 @@ function BoardSection({ cycles }: { cycles: Cycle[] }) {
                             <span className="text-muted-foreground">Waiting {p.waitingDays} day(s)</span>
                         )}
                         {p.waitingOver7Days && <Badge variant="destructive">Waiting over 7 days</Badge>}
-                        {p.evaluationConflict && <Badge variant="destructive">Evaluation conflict</Badge>}
                     </div>
                 ))}
             </div>
@@ -129,30 +115,6 @@ function BoardSection({ cycles }: { cycles: Cycle[] }) {
     );
 }
 
-
-/** Rubric template picker for the cycle form. */
-function RubricSelect({ value, onChange }: { value: string; onChange: (v: string) => void }) {
-    const { data: templates } = useQuery<RubricTemplate[]>({
-        queryKey: ['rubric-templates'],
-        queryFn: () => api.get('/rubric-templates').then((r) => r.data),
-    });
-
-    return (
-        <Select value={value || 'default'} onValueChange={(v) => onChange(v === 'default' ? '' : v)}>
-            <SelectTrigger>
-                <SelectValue placeholder="Default rubric" />
-            </SelectTrigger>
-            <SelectContent>
-                <SelectItem value="default">Default rubric</SelectItem>
-                {(templates ?? []).map((tpl) => (
-                    <SelectItem key={tpl.id} value={String(tpl.id)}>
-                        {tpl.name}
-                    </SelectItem>
-                ))}
-            </SelectContent>
-        </Select>
-    );
-}
 
 /** Phase 3 analytics: per-cycle outcome numbers for the department office. */
 function AnalyticsSection({ cycles }: { cycles: Cycle[] }) {
@@ -191,8 +153,8 @@ function AnalyticsSection({ cycles }: { cycles: Cycle[] }) {
             <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
                 {[
                     { label: 'Projects', value: analytics?.totalProjects ?? 0 },
-                    { label: 'Pass rate', value: analytics?.passRate != null ? `${analytics.passRate}%` : 'n/a' },
-                    { label: 'Average rubric total', value: analytics?.averageRubricTotal ?? 'n/a' },
+                    { label: 'Published', value: analytics?.byStatus?.approved_published ?? 0 },
+                    { label: 'In progress', value: analytics?.byStatus?.in_progress ?? 0 },
                     { label: 'Avg days, proposal to published', value: analytics?.averageDaysProposalToPublished ?? 'n/a' },
                 ].map((stat) => (
                     <div key={stat.label} className="rounded-xl border border-border bg-card p-4">
@@ -247,126 +209,6 @@ function AnalyticsSection({ cycles }: { cycles: Cycle[] }) {
     );
 }
 
-/** Phase 3 rubric template management: list, create and edit templates. */
-function RubricSection() {
-    const queryClient = useQueryClient();
-    const { data: templates } = useQuery<RubricTemplate[]>({
-        queryKey: ['rubric-templates'],
-        queryFn: () => api.get('/rubric-templates').then((r) => r.data),
-    });
-
-    const emptyCriterion = { key: '', label: '', weight: '10', max: '100' };
-    const [editingId, setEditingId] = useState<number | null>(null);
-    const [name, setName] = useState('');
-    const [passThreshold, setPassThreshold] = useState('50');
-    const [criteria, setCriteria] = useState<{ key: string; label: string; weight: string; max: string }[]>([{ ...emptyCriterion }]);
-    const [saving, setSaving] = useState(false);
-
-    const startEdit = (tpl: RubricTemplate) => {
-        setEditingId(tpl.id);
-        setName(tpl.name);
-        setPassThreshold(String(tpl.passThreshold));
-        setCriteria(tpl.criteria.map((c) => ({ key: c.key, label: c.label, weight: String(c.weight), max: String(c.max) })));
-    };
-
-    const reset = () => {
-        setEditingId(null);
-        setName('');
-        setPassThreshold('50');
-        setCriteria([{ ...emptyCriterion }]);
-    };
-
-    const save = async (e: React.FormEvent) => {
-        e.preventDefault();
-        setSaving(true);
-        const payload = {
-            name,
-            pass_threshold: parseFloat(passThreshold),
-            criteria: criteria.map((c) => ({ key: c.key, label: c.label, weight: parseFloat(c.weight), max: parseFloat(c.max) })),
-        };
-
-        try {
-            if (editingId) {
-                await api.put(`/rubric-templates/${editingId}`, payload);
-            } else {
-                await api.post('/rubric-templates', payload);
-            }
-
-            toast.success('Rubric template saved');
-            reset();
-            await queryClient.invalidateQueries({ queryKey: ['rubric-templates'] });
-        } catch (err: any) {
-            const errors = err?.response?.data?.errors;
-            toast.error(errors ? Object.values(errors).flat().join(' ') : (err?.response?.data?.message ?? 'Could not save template'));
-        } finally {
-            setSaving(false);
-        }
-    };
-
-    return (
-        <section className="space-y-4 rounded-xl border border-border bg-card p-5">
-            <div>
-                <h2 className="text-base font-medium">Rubric templates</h2>
-                <p className="mt-1 text-[13px] text-muted-foreground">
-                    Cycles use one template each. Editing a template that a cycle already uses changes future scoring for that cycle, so prefer a new template for the next cycle.
-                </p>
-            </div>
-
-            <div className="space-y-2">
-                {(templates ?? []).map((tpl) => (
-                    <div key={tpl.id} className="flex flex-wrap items-center gap-x-3 gap-y-1 rounded-lg border border-border px-3 py-2 text-sm">
-                        <span className="font-medium">{tpl.name}</span>
-                        <span className="text-muted-foreground">Pass at {tpl.passThreshold}</span>
-                        <span className="text-muted-foreground">{tpl.criteria.map((c) => `${c.label} ${c.weight}%`).join(' · ')}</span>
-                        <Button size="sm" variant="outline" className="ml-auto" onClick={() => startEdit(tpl)}>
-                            Edit
-                        </Button>
-                    </div>
-                ))}
-            </div>
-
-            <form onSubmit={save} className="space-y-3">
-                <div className="grid gap-3 sm:grid-cols-2">
-                    <div className="space-y-1.5">
-                        <Label htmlFor="rt-name">{editingId ? 'Template name' : 'New template name'}</Label>
-                        <Input id="rt-name" value={name} onChange={(e) => setName(e.target.value)} required />
-                    </div>
-                    <div className="space-y-1.5">
-                        <Label htmlFor="rt-pass">Pass threshold (0 to 100)</Label>
-                        <Input id="rt-pass" type="number" min={0} max={100} value={passThreshold} onChange={(e) => setPassThreshold(e.target.value)} required />
-                    </div>
-                </div>
-                <div className="space-y-2">
-                    {criteria.map((c, i) => (
-                        <div key={i} className="grid grid-cols-2 gap-2 sm:grid-cols-5">
-                            <Input placeholder="key, e.g. implementation" value={c.key} onChange={(e) => setCriteria((prev) => prev.map((x, j) => (j === i ? { ...x, key: e.target.value } : x)))} required />
-                            <Input placeholder="Label" value={c.label} onChange={(e) => setCriteria((prev) => prev.map((x, j) => (j === i ? { ...x, label: e.target.value } : x)))} required />
-                            <Input placeholder="Weight" type="number" min={0} step="any" value={c.weight} onChange={(e) => setCriteria((prev) => prev.map((x, j) => (j === i ? { ...x, weight: e.target.value } : x)))} required />
-                            <Input placeholder="Max score" type="number" min={0} step="any" value={c.max} onChange={(e) => setCriteria((prev) => prev.map((x, j) => (j === i ? { ...x, max: e.target.value } : x)))} required />
-                            <Button type="button" variant="outline" size="sm" onClick={() => setCriteria((prev) => prev.filter((_, j) => j !== i))} disabled={criteria.length <= 1}>
-                                Remove
-                            </Button>
-                        </div>
-                    ))}
-                    <Button type="button" variant="outline" size="sm" onClick={() => setCriteria((prev) => [...prev, { ...emptyCriterion }])}>
-                        Add criterion
-                    </Button>
-                </div>
-                <div className="flex gap-2">
-                    <Button type="submit" disabled={saving}>
-                        {saving ? 'Saving...' : editingId ? 'Save changes' : 'Create template'}
-                    </Button>
-                    {editingId && (
-                        <Button type="button" variant="outline" onClick={reset}>
-                            Cancel editing
-                        </Button>
-                    )}
-                </div>
-            </form>
-        </section>
-    );
-}
-
 type ImportError = { row?: number; line?: number; message?: string; [key: string]: unknown };
 type ImportPreview = {
     type: string;
@@ -402,7 +244,6 @@ export default function Department() {
         mid_deadline: '',
         final_deadline: '',
         report_pdf_visibility: 'university',
-        rubric_template_id: '',
         status: 'open',
     });
     const [creating, setCreating] = useState(false);
@@ -425,7 +266,6 @@ export default function Department() {
                 mid_deadline: form.mid_deadline || null,
                 final_deadline: form.final_deadline,
                 report_pdf_visibility: form.report_pdf_visibility,
-                rubric_template_id: form.rubric_template_id ? parseInt(form.rubric_template_id) : null,
                 status: form.status,
             });
             toast.success('Cycle created');
@@ -632,10 +472,6 @@ setPreview({ type: importType, totalRows: 0, validRows: 0, errorRows: data.error
                             <Input id="cy-final" type="datetime-local" value={form.final_deadline} onChange={(e) => set('final_deadline', e.target.value)} required />
                         </div>
                         <div className="space-y-1.5">
-                            <Label>Rubric template</Label>
-                            <RubricSelect value={form.rubric_template_id} onChange={(v) => set('rubric_template_id', v)} />
-                        </div>
-                        <div className="space-y-1.5">
                             <Label>Status</Label>
                             <Select value={form.status} onValueChange={(v) => set('status', v)}>
                                 <SelectTrigger>
@@ -708,7 +544,6 @@ setPreview({ type: importType, totalRows: 0, validRows: 0, errorRows: data.error
                     )}
                 </section>
 
-                <RubricSection />
             </div>
         </>
     );

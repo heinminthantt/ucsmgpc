@@ -63,7 +63,6 @@ export default function AppSidebarLayout({ children }: AppLayoutProps) {
                   label: t('nav.group_admin'),
                   items: [
                       ...(isStaff ? [{ label: t('nav.supervisor'), href: '/supervisor-dashboard', icon: ClipboardCheck }] : []),
-                      ...(role === 'SUPERVISOR' ? [{ label: t('nav.examiner'), href: '/examiner', icon: ClipboardCheck }] : []),
                       ...(isDeptAdmin ? [{ label: t('nav.department'), href: '/department', icon: CalendarRange }] : []),
                       ...(isDeptAdmin ? [{ label: t('nav.audit_log'), href: '/audit-log', icon: FileText }] : []),
                       ...(isAdmin ? [{ label: t('nav.admin'), href: '/admin-dashboard', icon: ShieldCheck }] : []),

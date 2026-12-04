@@ -9,7 +9,6 @@ use App\Models\Member;
 use App\Models\Project;
 use App\Models\ProjectFile;
 use App\Models\Reaction;
-use App\Models\RubricTemplate;
 use App\Models\SavedProject;
 use App\Models\Tag;
 use App\Models\User;
@@ -25,15 +24,13 @@ class DatabaseSeeder extends Seeder
      * seeder are DEMO data. They are only created in local/testing, or when
      * explicitly requested with `db:seed -- --demo` (or SEED_DEMO=true).
      * A production seed creates only the reference data (departments,
-     * courses, tags) and the default rubric template, never demo projects.
+     * courses, tags), never demo projects.
      */
     public function run(): void
     {
         $seedDemo = app()->environment(['local', 'testing'])
             || in_array('--demo', $_SERVER['argv'] ?? [], true)
             || filter_var(env('SEED_DEMO', false), FILTER_VALIDATE_BOOLEAN);
-
-        RubricTemplate::defaultTemplate();
 
         if (! $seedDemo) {
             $this->seedReferenceData();

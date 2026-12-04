@@ -82,7 +82,7 @@ search.form = searchForm
 
 /**
 * @see \App\Http\Controllers\ProjectController::show
-* @see app/Http/Controllers/ProjectController.php:116
+* @see app/Http/Controllers/ProjectController.php:141
 * @route '/api/projects/{project}'
 */
 export const show = (args: { project: string | number | { id: string | number } } | [project: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -97,7 +97,7 @@ show.definition = {
 
 /**
 * @see \App\Http\Controllers\ProjectController::show
-* @see app/Http/Controllers/ProjectController.php:116
+* @see app/Http/Controllers/ProjectController.php:141
 * @route '/api/projects/{project}'
 */
 show.url = (args: { project: string | number | { id: string | number } } | [project: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions) => {
@@ -130,7 +130,7 @@ show.url = (args: { project: string | number | { id: string | number } } | [proj
 
 /**
 * @see \App\Http\Controllers\ProjectController::show
-* @see app/Http/Controllers/ProjectController.php:116
+* @see app/Http/Controllers/ProjectController.php:141
 * @route '/api/projects/{project}'
 */
 show.get = (args: { project: string | number | { id: string | number } } | [project: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -140,7 +140,7 @@ show.get = (args: { project: string | number | { id: string | number } } | [proj
 
 /**
 * @see \App\Http\Controllers\ProjectController::show
-* @see app/Http/Controllers/ProjectController.php:116
+* @see app/Http/Controllers/ProjectController.php:141
 * @route '/api/projects/{project}'
 */
 show.head = (args: { project: string | number | { id: string | number } } | [project: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteDefinition<'head'> => ({
@@ -150,7 +150,7 @@ show.head = (args: { project: string | number | { id: string | number } } | [pro
 
 /**
 * @see \App\Http\Controllers\ProjectController::show
-* @see app/Http/Controllers/ProjectController.php:116
+* @see app/Http/Controllers/ProjectController.php:141
 * @route '/api/projects/{project}'
 */
 const showForm = (args: { project: string | number | { id: string | number } } | [project: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -160,7 +160,7 @@ const showForm = (args: { project: string | number | { id: string | number } } |
 
 /**
 * @see \App\Http\Controllers\ProjectController::show
-* @see app/Http/Controllers/ProjectController.php:116
+* @see app/Http/Controllers/ProjectController.php:141
 * @route '/api/projects/{project}'
 */
 showForm.get = (args: { project: string | number | { id: string | number } } | [project: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -170,7 +170,7 @@ showForm.get = (args: { project: string | number | { id: string | number } } | [
 
 /**
 * @see \App\Http\Controllers\ProjectController::show
-* @see app/Http/Controllers/ProjectController.php:116
+* @see app/Http/Controllers/ProjectController.php:141
 * @route '/api/projects/{project}'
 */
 showForm.head = (args: { project: string | number | { id: string | number } } | [project: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -187,7 +187,7 @@ show.form = showForm
 
 /**
 * @see \App\Http\Controllers\ProjectController::uploadImage
-* @see app/Http/Controllers/ProjectController.php:322
+* @see app/Http/Controllers/ProjectController.php:368
 * @route '/api/projects/upload-image'
 */
 export const uploadImage = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
@@ -202,7 +202,7 @@ uploadImage.definition = {
 
 /**
 * @see \App\Http\Controllers\ProjectController::uploadImage
-* @see app/Http/Controllers/ProjectController.php:322
+* @see app/Http/Controllers/ProjectController.php:368
 * @route '/api/projects/upload-image'
 */
 uploadImage.url = (options?: RouteQueryOptions) => {
@@ -211,7 +211,7 @@ uploadImage.url = (options?: RouteQueryOptions) => {
 
 /**
 * @see \App\Http\Controllers\ProjectController::uploadImage
-* @see app/Http/Controllers/ProjectController.php:322
+* @see app/Http/Controllers/ProjectController.php:368
 * @route '/api/projects/upload-image'
 */
 uploadImage.post = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
@@ -221,7 +221,7 @@ uploadImage.post = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
 
 /**
 * @see \App\Http\Controllers\ProjectController::uploadImage
-* @see app/Http/Controllers/ProjectController.php:322
+* @see app/Http/Controllers/ProjectController.php:368
 * @route '/api/projects/upload-image'
 */
 const uploadImageForm = (options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
@@ -231,7 +231,7 @@ const uploadImageForm = (options?: RouteQueryOptions): RouteFormDefinition<'post
 
 /**
 * @see \App\Http\Controllers\ProjectController::uploadImage
-* @see app/Http/Controllers/ProjectController.php:322
+* @see app/Http/Controllers/ProjectController.php:368
 * @route '/api/projects/upload-image'
 */
 uploadImageForm.post = (options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
@@ -243,7 +243,7 @@ uploadImage.form = uploadImageForm
 
 /**
 * @see \App\Http\Controllers\ProjectController::store
-* @see app/Http/Controllers/ProjectController.php:146
+* @see app/Http/Controllers/ProjectController.php:183
 * @route '/api/projects'
 */
 export const store = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
@@ -258,7 +258,7 @@ store.definition = {
 
 /**
 * @see \App\Http\Controllers\ProjectController::store
-* @see app/Http/Controllers/ProjectController.php:146
+* @see app/Http/Controllers/ProjectController.php:183
 * @route '/api/projects'
 */
 store.url = (options?: RouteQueryOptions) => {
@@ -267,7 +267,7 @@ store.url = (options?: RouteQueryOptions) => {
 
 /**
 * @see \App\Http\Controllers\ProjectController::store
-* @see app/Http/Controllers/ProjectController.php:146
+* @see app/Http/Controllers/ProjectController.php:183
 * @route '/api/projects'
 */
 store.post = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
@@ -277,7 +277,7 @@ store.post = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
 
 /**
 * @see \App\Http\Controllers\ProjectController::store
-* @see app/Http/Controllers/ProjectController.php:146
+* @see app/Http/Controllers/ProjectController.php:183
 * @route '/api/projects'
 */
 const storeForm = (options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
@@ -287,7 +287,7 @@ const storeForm = (options?: RouteQueryOptions): RouteFormDefinition<'post'> => 
 
 /**
 * @see \App\Http\Controllers\ProjectController::store
-* @see app/Http/Controllers/ProjectController.php:146
+* @see app/Http/Controllers/ProjectController.php:183
 * @route '/api/projects'
 */
 storeForm.post = (options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
@@ -299,7 +299,7 @@ store.form = storeForm
 
 /**
 * @see \App\Http\Controllers\ProjectController::update
-* @see app/Http/Controllers/ProjectController.php:250
+* @see app/Http/Controllers/ProjectController.php:296
 * @route '/api/projects/{project}'
 */
 export const update = (args: { project: string | number | { id: string | number } } | [project: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteDefinition<'put'> => ({
@@ -314,7 +314,7 @@ update.definition = {
 
 /**
 * @see \App\Http\Controllers\ProjectController::update
-* @see app/Http/Controllers/ProjectController.php:250
+* @see app/Http/Controllers/ProjectController.php:296
 * @route '/api/projects/{project}'
 */
 update.url = (args: { project: string | number | { id: string | number } } | [project: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions) => {
@@ -347,7 +347,7 @@ update.url = (args: { project: string | number | { id: string | number } } | [pr
 
 /**
 * @see \App\Http\Controllers\ProjectController::update
-* @see app/Http/Controllers/ProjectController.php:250
+* @see app/Http/Controllers/ProjectController.php:296
 * @route '/api/projects/{project}'
 */
 update.put = (args: { project: string | number | { id: string | number } } | [project: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteDefinition<'put'> => ({
@@ -357,7 +357,7 @@ update.put = (args: { project: string | number | { id: string | number } } | [pr
 
 /**
 * @see \App\Http\Controllers\ProjectController::update
-* @see app/Http/Controllers/ProjectController.php:250
+* @see app/Http/Controllers/ProjectController.php:296
 * @route '/api/projects/{project}'
 */
 const updateForm = (args: { project: string | number | { id: string | number } } | [project: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
@@ -372,7 +372,7 @@ const updateForm = (args: { project: string | number | { id: string | number } }
 
 /**
 * @see \App\Http\Controllers\ProjectController::update
-* @see app/Http/Controllers/ProjectController.php:250
+* @see app/Http/Controllers/ProjectController.php:296
 * @route '/api/projects/{project}'
 */
 updateForm.put = (args: { project: string | number | { id: string | number } } | [project: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
@@ -389,7 +389,7 @@ update.form = updateForm
 
 /**
 * @see \App\Http\Controllers\ProjectController::destroy
-* @see app/Http/Controllers/ProjectController.php:305
+* @see app/Http/Controllers/ProjectController.php:351
 * @route '/api/projects/{project}'
 */
 export const destroy = (args: { project: string | number | { id: string | number } } | [project: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteDefinition<'delete'> => ({
@@ -404,7 +404,7 @@ destroy.definition = {
 
 /**
 * @see \App\Http\Controllers\ProjectController::destroy
-* @see app/Http/Controllers/ProjectController.php:305
+* @see app/Http/Controllers/ProjectController.php:351
 * @route '/api/projects/{project}'
 */
 destroy.url = (args: { project: string | number | { id: string | number } } | [project: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions) => {
@@ -437,7 +437,7 @@ destroy.url = (args: { project: string | number | { id: string | number } } | [p
 
 /**
 * @see \App\Http\Controllers\ProjectController::destroy
-* @see app/Http/Controllers/ProjectController.php:305
+* @see app/Http/Controllers/ProjectController.php:351
 * @route '/api/projects/{project}'
 */
 destroy.delete = (args: { project: string | number | { id: string | number } } | [project: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteDefinition<'delete'> => ({
@@ -447,7 +447,7 @@ destroy.delete = (args: { project: string | number | { id: string | number } } |
 
 /**
 * @see \App\Http\Controllers\ProjectController::destroy
-* @see app/Http/Controllers/ProjectController.php:305
+* @see app/Http/Controllers/ProjectController.php:351
 * @route '/api/projects/{project}'
 */
 const destroyForm = (args: { project: string | number | { id: string | number } } | [project: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
@@ -462,7 +462,7 @@ const destroyForm = (args: { project: string | number | { id: string | number } 
 
 /**
 * @see \App\Http\Controllers\ProjectController::destroy
-* @see app/Http/Controllers/ProjectController.php:305
+* @see app/Http/Controllers/ProjectController.php:351
 * @route '/api/projects/{project}'
 */
 destroyForm.delete = (args: { project: string | number | { id: string | number } } | [project: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
@@ -477,6 +477,111 @@ destroyForm.delete = (args: { project: string | number | { id: string | number }
 
 destroy.form = destroyForm
 
+/**
+* @see \App\Http\Controllers\ProjectSpaceController::space
+* @see app/Http/Controllers/ProjectSpaceController.php:38
+* @route '/api/projects/{project}/space'
+*/
+export const space = (args: { project: string | number | { id: string | number } } | [project: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteDefinition<'get'> => ({
+    url: space.url(args, options),
+    method: 'get',
+})
+
+space.definition = {
+    methods: ["get","head"],
+    url: '/api/projects/{project}/space',
+} satisfies RouteDefinition<["get","head"]>
+
+/**
+* @see \App\Http\Controllers\ProjectSpaceController::space
+* @see app/Http/Controllers/ProjectSpaceController.php:38
+* @route '/api/projects/{project}/space'
+*/
+space.url = (args: { project: string | number | { id: string | number } } | [project: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions) => {
+    if (typeof args === 'string' || typeof args === 'number') {
+        args = { project: args }
+    }
+
+    if (typeof args === 'object' && !Array.isArray(args) && 'id' in args) {
+        args = { project: args.id }
+    }
+
+    if (Array.isArray(args)) {
+        args = {
+            project: args[0],
+        }
+    }
+
+    args = applyUrlDefaults(args)
+
+    const parsedArgs = {
+        project: typeof args.project === 'object'
+        ? args.project.id
+        : args.project,
+    }
+
+    return space.definition.url
+            .replace('{project}', parsedArgs.project.toString())
+            .replace(/\/+$/, '') + queryParams(options)
+}
+
+/**
+* @see \App\Http\Controllers\ProjectSpaceController::space
+* @see app/Http/Controllers/ProjectSpaceController.php:38
+* @route '/api/projects/{project}/space'
+*/
+space.get = (args: { project: string | number | { id: string | number } } | [project: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteDefinition<'get'> => ({
+    url: space.url(args, options),
+    method: 'get',
+})
+
+/**
+* @see \App\Http\Controllers\ProjectSpaceController::space
+* @see app/Http/Controllers/ProjectSpaceController.php:38
+* @route '/api/projects/{project}/space'
+*/
+space.head = (args: { project: string | number | { id: string | number } } | [project: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteDefinition<'head'> => ({
+    url: space.url(args, options),
+    method: 'head',
+})
+
+/**
+* @see \App\Http\Controllers\ProjectSpaceController::space
+* @see app/Http/Controllers/ProjectSpaceController.php:38
+* @route '/api/projects/{project}/space'
+*/
+const spaceForm = (args: { project: string | number | { id: string | number } } | [project: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
+    action: space.url(args, options),
+    method: 'get',
+})
+
+/**
+* @see \App\Http\Controllers\ProjectSpaceController::space
+* @see app/Http/Controllers/ProjectSpaceController.php:38
+* @route '/api/projects/{project}/space'
+*/
+spaceForm.get = (args: { project: string | number | { id: string | number } } | [project: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
+    action: space.url(args, options),
+    method: 'get',
+})
+
+/**
+* @see \App\Http\Controllers\ProjectSpaceController::space
+* @see app/Http/Controllers/ProjectSpaceController.php:38
+* @route '/api/projects/{project}/space'
+*/
+spaceForm.head = (args: { project: string | number | { id: string | number } } | [project: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
+    action: space.url(args, {
+        [options?.mergeQuery ? 'mergeQuery' : 'query']: {
+            _method: 'HEAD',
+            ...(options?.query ?? options?.mergeQuery ?? {}),
+        }
+    }),
+    method: 'get',
+})
+
+space.form = spaceForm
+
 const projects = {
     search: Object.assign(search, search),
     show: Object.assign(show, show),
@@ -484,6 +589,7 @@ const projects = {
     store: Object.assign(store, store),
     update: Object.assign(update, update),
     destroy: Object.assign(destroy, destroy),
+    space: Object.assign(space, space),
 }
 
 export default projects

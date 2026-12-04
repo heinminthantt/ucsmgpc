@@ -24,7 +24,6 @@ class AcademicCycle extends Model
         'proposal_deadline',
         'mid_deadline',
         'final_deadline',
-        'rubric_template_id',
         'report_pdf_visibility',
         'status',
         'created_by',
@@ -51,11 +50,6 @@ class AcademicCycle extends Model
         return $this->belongsTo(User::class, 'created_by');
     }
 
-    /** @return BelongsTo<RubricTemplate, $this> */
-    public function rubricTemplate(): BelongsTo
-    {
-        return $this->belongsTo(RubricTemplate::class, 'rubric_template_id');
-    }
 
     /** @return HasMany<Team, $this> */
     public function teams(): HasMany

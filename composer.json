@@ -94,10 +94,6 @@
         ],
         "pre-package-uninstall": [
             "Illuminate\\Foundation\\ComposerScripts::prePackageUninstall"
-        ],
-        "vercel": [
-            "@php artisan migrate --database=pgsql --force",
-            "@php artisan db:seed --database=pgsql --force"
         ]
     },
     "extra": {

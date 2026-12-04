@@ -106,7 +106,7 @@ index.form = indexForm
 
 /**
 * @see \App\Http\Controllers\CommentController::store
-* @see app/Http/Controllers/CommentController.php:36
+* @see app/Http/Controllers/CommentController.php:37
 * @route '/api/comments'
 */
 export const store = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
@@ -121,7 +121,7 @@ store.definition = {
 
 /**
 * @see \App\Http\Controllers\CommentController::store
-* @see app/Http/Controllers/CommentController.php:36
+* @see app/Http/Controllers/CommentController.php:37
 * @route '/api/comments'
 */
 store.url = (options?: RouteQueryOptions) => {
@@ -130,7 +130,7 @@ store.url = (options?: RouteQueryOptions) => {
 
 /**
 * @see \App\Http\Controllers\CommentController::store
-* @see app/Http/Controllers/CommentController.php:36
+* @see app/Http/Controllers/CommentController.php:37
 * @route '/api/comments'
 */
 store.post = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
@@ -140,7 +140,7 @@ store.post = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
 
 /**
 * @see \App\Http\Controllers\CommentController::store
-* @see app/Http/Controllers/CommentController.php:36
+* @see app/Http/Controllers/CommentController.php:37
 * @route '/api/comments'
 */
 const storeForm = (options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
@@ -150,7 +150,7 @@ const storeForm = (options?: RouteQueryOptions): RouteFormDefinition<'post'> => 
 
 /**
 * @see \App\Http\Controllers\CommentController::store
-* @see app/Http/Controllers/CommentController.php:36
+* @see app/Http/Controllers/CommentController.php:37
 * @route '/api/comments'
 */
 storeForm.post = (options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
@@ -162,7 +162,7 @@ store.form = storeForm
 
 /**
 * @see \App\Http\Controllers\CommentController::destroy
-* @see app/Http/Controllers/CommentController.php:80
+* @see app/Http/Controllers/CommentController.php:89
 * @route '/api/comments/{comment}'
 */
 export const destroy = (args: { comment: string | number | { id: string | number } } | [comment: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteDefinition<'delete'> => ({
@@ -177,7 +177,7 @@ destroy.definition = {
 
 /**
 * @see \App\Http\Controllers\CommentController::destroy
-* @see app/Http/Controllers/CommentController.php:80
+* @see app/Http/Controllers/CommentController.php:89
 * @route '/api/comments/{comment}'
 */
 destroy.url = (args: { comment: string | number | { id: string | number } } | [comment: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions) => {
@@ -210,7 +210,7 @@ destroy.url = (args: { comment: string | number | { id: string | number } } | [c
 
 /**
 * @see \App\Http\Controllers\CommentController::destroy
-* @see app/Http/Controllers/CommentController.php:80
+* @see app/Http/Controllers/CommentController.php:89
 * @route '/api/comments/{comment}'
 */
 destroy.delete = (args: { comment: string | number | { id: string | number } } | [comment: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteDefinition<'delete'> => ({
@@ -220,7 +220,7 @@ destroy.delete = (args: { comment: string | number | { id: string | number } } |
 
 /**
 * @see \App\Http\Controllers\CommentController::destroy
-* @see app/Http/Controllers/CommentController.php:80
+* @see app/Http/Controllers/CommentController.php:89
 * @route '/api/comments/{comment}'
 */
 const destroyForm = (args: { comment: string | number | { id: string | number } } | [comment: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
@@ -235,7 +235,7 @@ const destroyForm = (args: { comment: string | number | { id: string | number } 
 
 /**
 * @see \App\Http\Controllers\CommentController::destroy
-* @see app/Http/Controllers/CommentController.php:80
+* @see app/Http/Controllers/CommentController.php:89
 * @route '/api/comments/{comment}'
 */
 destroyForm.delete = (args: { comment: string | number | { id: string | number } } | [comment: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
